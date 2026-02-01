@@ -2,6 +2,13 @@
 
 This section contains functions for checking various conditions and states.
 
+## Table of Contents
+
+- [TerminalInfoInteger](#terminalinfointeger)
+- [TerminalInfoDouble](#terminalinfodouble)
+- [TerminalInfoString](#terminalinfostring)
+- [See Also](#see-also)
+
 ## TerminalInfoInteger
 
 Returns the value of a corresponding terminal property.

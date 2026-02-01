@@ -1,7 +1,20 @@
+---
+title: Working with OpenCL
+source: https://www.mql5.com/en/docs/opencl
+fetched: 2025-02-01
+category: Advanced
+---
+
 # Working with OpenCL
 
-**URL**: https://www.mql5.com/en/docs/opencl
-**Last Updated**: 2026-02-01
+## Table of Contents
+- [Overview](#overview)
+- [OpenCL Overview](#opencl-overview)
+- [Double Type Support](#double-type-support)
+- [Source Code Organization](#source-code-organization)
+- [Error Handling](#error-handling)
+- [Function Categories](#function-categories)
+- [See Also](#see-also)
 
 ## Overview
 
@@ -74,6 +87,8 @@ Print(desc);
 
 ## See Also
 
-- [Online Documentation](https://www.mql5.com/en/docs/opencl)
-- [Matrix and Vector Methods](matrix_and_vector_methods.md)
-- [Resources](https://www.mql5.com/en/docs/runtime/resources)
+- [Matrix and Vector Methods](matrix_and_vector_methods.md) - Math operations
+- [ONNX Models](onnx_models.md) - Machine learning
+- [Resources](https://www.mql5.com/en/docs/runtime/resources) - Resource management
+
+**Official Documentation:** [MQL5 Working with OpenCL](https://www.mql5.com/en/docs/opencl)

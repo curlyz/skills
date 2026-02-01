@@ -2,6 +2,18 @@
 
 **Source:** https://www.mql5.com/en/docs/constants
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Categories of Constants](#categories-of-constants)
+  - [Chart Constants](#1-chart-constants)
+  - [Objects Constants](#2-objects-constants)
+  - [Indicators Constants](#3-indicators-constants)
+  - [Environment State Constants](#4-environment-state-constants)
+  - [Trade Constants](#5-trade-constants)
+  - [Other Constants](#6-other-constants)
+- [See Also](#see-also)
+
 ## Overview
 
 To simplify program writing and make program texts more convenient for perception, MQL5 provides predefined standard constants and enumerations. Service structures are used for storing information.

@@ -12,6 +12,15 @@ category: datastructures
 
 **Fetched:** 2025-02-01
 
+## Table of Contents
+
+- [Overview](#overview)
+- [CArray Classes](#carray-classes)
+- [CList Class](#clist-class)
+- [CTree Classes](#ctree-classes)
+- [Usage Examples](#usage-examples)
+- [See Also](#see-also)
+
 ---
 
 ::::: top-band

@@ -4,6 +4,15 @@ Functions for setting chart properties (ChartSetInteger, ChartSetDouble, ChartSe
 
 Thus, do not expect an immediate update of the chart after calling asynchronous functions. Use the ChartRedraw() function to forcedly update the chart appearance and properties.
 
+## Table of Contents
+
+- [Functions List](#functions-list)
+- [Chart ID Operations](#chart-id-operations)
+- [Chart Properties](#chart-properties)
+- [Working with Chart Windows](#working-with-chart-windows)
+- [Screen Coordinates](#screen-coordinates)
+- [See Also](#see-also)
+
 ## Functions List
 
 | Function | Action |

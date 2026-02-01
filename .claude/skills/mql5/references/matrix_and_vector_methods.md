@@ -3,6 +3,16 @@
 **URL**: https://www.mql5.com/en/docs/matrix
 **Last Updated**: 2026-02-01
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Documentation Content](#documentation-content)
+  - [Matrices and Vectors Overview](#matrices-and-vectors-overview)
+  - [DLL Integration](#dll-integration)
+  - [All Matrix and Vector Methods](#all-matrix-and-vector-methods)
+- [Subsections](#subsections)
+- [See Also](#see-also)
+
 ## Overview
 
 A matrix is a two-dimensional array of double, float, or complex numbers. A vector is a one-dimensional array of double, float, or complex numbers. MQL5 provides comprehensive mathematical operations with matrices and vectors for machine learning and scientific computing.

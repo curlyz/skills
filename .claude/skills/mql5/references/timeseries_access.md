@@ -2,6 +2,15 @@
 
 **Source:** https://www.mql5.com/en/docs/series
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Important Concepts](#important-concepts)
+- [Functions List](#functions-list)
+- [Accessing Timeseries Data](#accessing-timeseries-data)
+- [Working with Indicators](#working-with-indicators)
+- [See Also](#see-also)
+
 ## Overview
 
 These are functions for working with timeseries and indicators. A timeseries differs from the usual data array by its reverse ordering - elements of timeseries are indexed from the end of an array to its beginning (from the most recent data to the oldest ones).

@@ -2,23 +2,22 @@
 title: Variables
 source: https://www.mql5.com/en/docs/basis/variables
 fetched: 2025-02-01
+category: Language
 ---
 
 # Variables
 
-**
+## Table of Contents
+- [Overview](#overview)
+- [Declaring Variables](#declaring-variables)
+- [Access Specifiers](#access-specifiers)
+- [Storage Classes](#storage-classes)
+- [Built-in Array Methods](#built-in-array-methods)
+- [See Also](#see-also)
 
-* Local Variables
-* Formal Parameters
-* Static Variables
-* Global Variables
-* Input Variables
-* Extern Variables
-* Initialization of Variables
-* Visibility Scope and Lifetime of Variables
-* Creating and Deleting Objects
+## Overview
 
-# Variables
+Variables must be declared before they are used. Unique names are used to identify variables. To declare a variable, you must specify its type and a unique name.
 
 ### Declaring Variables
 
@@ -260,10 +259,11 @@ To access members of structures and classes use the following qualifiers:
 
 There are three storage classes: static, input and extern. These modifiers of a storage class explicitly indicate to the compiler that corresponding variables are distributed in a pre-allocated area of memory, which is called the global pool. Besides, these modifiers indicate the special processing of variable data. If a variable declared on a local level is not a static one, memory for such a variable is allocated automatically at a program stack. Freeing of memory allocated for a non-static array is also performed automatically when going beyond the visibility area of the block, in which the array is declared.
 
-See also
+## See Also
 
-Data Types, Encapsulation and Extensibility of Types,Initialization of Variables, Visibility Scope and Lifetime of Variables, Creating and Deleting Objects, Static Members of a Class
+- [Data Types](types.md) - Type system
+- [Operators](operators.md) - Operator reference
+- [Object-Oriented Programming](oop.md) - Classes and structures
+- [Array Functions](arrays.md) - Array operations
 
-Event Handling Functions
-
-Local Variables
+**Official Documentation:** [MQL5 Variables](https://www.mql5.com/en/docs/basis/variables)

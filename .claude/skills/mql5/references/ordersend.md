@@ -1,241 +1,505 @@
 ---
-title: OrderSend
+title: OrderSend Function
 source: https://www.mql5.com/en/docs/trading/ordersend
+category: trading
 fetched: 2025-02-01
 ---
 
-# OrderSend
+# OrderSend Function
 
-* [OrderCalcMargin](/en/docs/trading/ordercalcmargin "OrderCalcMargin")
-  * [OrderCalcProfit](/en/docs/trading/ordercalcprofit "OrderCalcProfit")
-  * [OrderCheck](/en/docs/trading/ordercheck "OrderCheck")
-  * OrderSend
-  * [OrderSendAsync](/en/docs/trading/ordersendasync "OrderSendAsync")
-  * [PositionsTotal](/en/docs/trading/positionstotal "PositionsTotal")
-  * [PositionGetSymbol](/en/docs/trading/positiongetsymbol "PositionGetSymbol")
-  * [PositionSelect](/en/docs/trading/positionselect "PositionSelect")
-  * [PositionSelectByTicket](/en/docs/trading/positionselectbyticket "PositionSelectByTicket")
-  * [PositionGetDouble](/en/docs/trading/positiongetdouble "PositionGetDouble")
-  * [PositionGetInteger](/en/docs/trading/positiongetinteger "PositionGetInteger")
-  * [PositionGetString](/en/docs/trading/positiongetstring "PositionGetString")
-  * [PositionGetTicket](/en/docs/trading/positiongetticket "PositionGetTicket")
-  * [OrdersTotal](/en/docs/trading/orderstotal "OrdersTotal")
-  * [OrderGetTicket](/en/docs/trading/ordergetticket "OrderGetTicket")
-  * [OrderSelect](/en/docs/trading/orderselect "OrderSelect")
-  * [OrderGetDouble](/en/docs/trading/ordergetdouble "OrderGetDouble")
-  * [OrderGetInteger](/en/docs/trading/ordergetinteger "OrderGetInteger")
-  * [OrderGetString](/en/docs/trading/ordergetstring "OrderGetString")
-  * [HistorySelect](/en/docs/trading/historyselect "HistorySelect")
-  * [HistorySelectByPosition](/en/docs/trading/historyselectbyposition "HistorySelectByPosition")
-  * [HistoryOrderSelect](/en/docs/trading/historyorderselect "HistoryOrderSelect")
-  * [HistoryOrdersTotal](/en/docs/trading/historyorderstotal "HistoryOrdersTotal")
-  * [HistoryOrderGetTicket](/en/docs/trading/historyordergetticket "HistoryOrderGetTicket")
-  * [HistoryOrderGetDouble](/en/docs/trading/historyordergetdouble "HistoryOrderGetDouble")
-  * [HistoryOrderGetInteger](/en/docs/trading/historyordergetinteger "HistoryOrderGetInteger")
-  * [HistoryOrderGetString](/en/docs/trading/historyordergetstring "HistoryOrderGetString")
-  * [HistoryDealSelect](/en/docs/trading/historydealselect "HistoryDealSelect")
-  * [HistoryDealsTotal](/en/docs/trading/historydealstotal "HistoryDealsTotal")
-  * [HistoryDealGetTicket](/en/docs/trading/historydealgetticket "HistoryDealGetTicket")
-  * [HistoryDealGetDouble](/en/docs/trading/historydealgetdouble "HistoryDealGetDouble")
-  * [HistoryDealGetInteger](/en/docs/trading/historydealgetinteger "HistoryDealGetInteger")
-  * [HistoryDealGetString](/en/docs/trading/historydealgetstring "HistoryDealGetString")
+**Source:** [https://www.mql5.com/en/docs/trading/ordersend](https://www.mql5.com/en/docs/trading/ordersend)
 
+## Table of Contents
 
-# OrderSend
+- [Overview](#overview)
+- [Syntax](#syntax)
+- [Parameters](#parameters)
+- [Return Value](#return-value)
+- [Common Trade Actions](#common-trade-actions)
+- [Code Examples](#code-examples)
+- [Error Handling](#error-handling)
+- [Best Practices](#best-practices)
+- [See Also](#see-also)
 
-The OrderSend() function is used for executing [trade operations](/en/docs/constants/tradingconstants/enum_trade_request_actions) by sending [requests](/en/docs/constants/structures/mqltraderequest) to a trade server.
+## Overview
 
-bool OrderSend(   
-MqlTradeRequest& request, // query structure   
-MqlTradeResult& result  // structure of the answer   
-);  
----  
-  
-Parameters
+The `OrderSend()` function is used for executing trade operations by sending requests to a trade server. It is the primary function for placing orders, opening positions, modifying orders, and closing positions.
 
-request
+**Key Points:**
 
-[in] Pointer to a structure of [MqlTradeRequest](/en/docs/constants/structures/mqltraderequest) type describing the trade activity of the client.
+- Sends trade requests to the server synchronously
+- Returns `true` if the request structure is valid (not necessarily if trade succeeded)
+- Must check the `result.retcode` field to determine actual success
+- Always check with `OrderCheck()` before sending to validate funds
 
-result
+## Syntax
 
-[in,out] Pointer to a structure of [MqlTradeResult](/en/docs/constants/structures/mqltraderesult) type describing the result of trade operation in case of a successful completion (if true is returned).
+```mql5
+bool OrderSend(
+    MqlTradeRequest& request,  // Trade request structure
+    MqlTradeResult& result     // Trade result structure
+);
+```
 
-Return Value
+## Parameters
 
-In case of a successful basic check of structures (index checking) returns true. However, this is not a sign of successful execution of a trade operation. For a more detailed description of the function execution result, analyze the fields of result structure.
+### request (MqlTradeRequest)
 
-Note
+A structure describing the trade activity. Contains fields such as:
 
-The trade requests go through several stages of checking on a trade server. First of all, it checks if all the required fields of the request parameter are filled out correctly. If there are no errors, the server accepts the order for further processing. If the order is successfully accepted by the trade server, the OrderSend() function returns true.
+- `action` - Trade action type (see [Trade Actions](trade_actions.md))
+- `symbol` - Symbol name for trading
+- `volume` - Volume in lots
+- `type` - Order type (BUY, SELL, BUY_LIMIT, etc.)
+- `price` - Price for execution or placement
+- `sl` - Stop Loss level
+- `tp` - Take Profit level
+- `magic` - Expert Advisor ID number
+- `comment` - Order comment
+- `position` - Position ticket (for modifications/closing)
+- `order` - Order ticket (for modifications/cancellation)
 
-It is recommended to check the request before sending it to a trade server. To check requests, use the [OrderCheck()](/en/docs/trading/ordercheck) function. It checks if there are enough funds to execute the trade operation, and returns many useful parameters in the [results of trade request checking](/en/docs/constants/structures/mqltradecheckresult):
+### result (MqlTradeResult)
 
-  * [return code](/en/docs/constants/errorswarnings/enum_trade_return_codes) containing information about errors in the checked request;
-  * balance value that will appear after the trade operation is executed;
-  * equity value that will appear after the trade operation is executed;
-  * floating point value that will appear after the trade operation is executed;
-  * margin required for the trade operation;
-  * amount of free equity that will remain after the execution of the trade operation;
-  * the margin level that will be set after the trade operation is executed;
-  * comment to the reply code, error description.
+A structure that receives the result of the trade operation:
 
+- `retcode` - Return code of the trade server
+- `deal` - Deal ticket if executed
+- `order` - Order ticket if placed
+- `volume` - Executed volume
+- `price` - Execution price
+- `bid` - Current bid price
+- `ask` - Current ask price
+- `comment` - Comment to the reply code
+- `request_id` - Request ID for async operations
 
-When sending a market order (MqlTradeRequest.action=[TRADE_ACTION_DEAL](/en/docs/constants/tradingconstants/enum_trade_request_actions)), the successful result of the OrderSend() function does not mean that the order has been executed (appropriate trades have been performed). In this case, 'true' means only that the order has been successfully placed in the trading system for further execution. The trade server can fill in the deal or order field values in the returned [result structure](/en/docs/constants/structures/mqltraderesult), if it is aware of these data when forming a response to an OrderSend() call. Generally, event(s) of executing trades corresponding to an order may happen after sending a response to the OrderSend() call. Therefore, for any type of a trade request, when receiving the OrderSend() execution result, we should first check the retcode trade server response code and the retcode_external external system response code (if necessary) available in the obtained [result structure](/en/docs/constants/structures/mqltraderesult).
+## Return Value
 
-Each accepted order is stored on the trade server awaiting processing until one of the conditions for its execution occurs: 
+Returns `true` if the request structure passed basic validation and was sent to the server. Returns `false` if there were critical errors in the request structure.
 
-  * expiration, 
-  * appearance of an opposite request,
-  * order execution when the execution price appears,
-  * a request to cancel the order is received.
+**Important:** `true` return value does NOT mean the trade was successful. Always check `result.retcode` for the actual result.
 
+## Common Trade Actions
 
-At the moment of the order processing, the trade server sends to the terminal a message about the occurrence of the [Trade](/en/docs/runtime/event_fire#trade) event, which can be processed by the [OnTrade()](/en/docs/event_handlers/ontrade) function.
+### 1. Market Order (Open Position)
 
-The result of executing the trade request on a server sent by OrderSend() function can be tracked by [OnTradeTransaction](/en/docs/event_handlers/ontradetransaction) handler. It should be noted that OnTradeTransaction handler will be called several times when executing one trade request.
+```mql5
+// Prepare trade request and result structures
+MqlTradeRequest request = {};
+MqlTradeResult result = {};
 
-For example, when sending a market buy order, it is handled, an appropriate buy order is created for the account, the order is then executed and removed from the list of the open ones, then it is added to the orders history, an appropriate deal is added to the history and a new position is created. OnTradeTransaction function will be called for each of these events.
+// Set up a basic market buy order
+request.action = TRADE_ACTION_DEAL;           // Immediate execution
+request.symbol = _Symbol;                     // Current symbol
+request.volume = 0.1;                         // 0.1 lots
+request.type = ORDER_TYPE_BUY;                // Buy order
+request.price = SymbolInfoDouble(_Symbol, SYMBOL_ASK);  // Current ask price
+request.deviation = 10;                       // Max price deviation (points)
+request.magic = 123456;                       // EA magic number
+request.comment = "Open buy position";
 
-Example:
+// Send the order
+if(OrderSend(request, result)) {
+    // Check if order was executed successfully
+    if(result.retcode == TRADE_RETCODE_DONE) {
+        Print("Position opened successfully. Ticket: ", result.order);
+    } else {
+        Print("Order failed with code: ", result.retcode);
+        Print("Comment: ", result.comment);
+    }
+} else {
+    Print("OrderSend failed: ", result.comment);
+}
+```
 
-//--- value for ORDER_MAGIC   
-input long order_magic=55555;   
-//+------------------------------------------------------------------+   
-//| Script program start function |   
-//+------------------------------------------------------------------+   
-void OnStart()   
-{   
-//--- make sure that the account is demo   
-if(AccountInfoInteger(ACCOUNT_TRADE_MODE)==ACCOUNT_TRADE_MODE_REAL)   
-{   
-Alert("Script operation is not allowed on a live account!");   
-return;   
-}   
-//--- place or delete order   
-if(GetOrdersTotalByMagic(order_magic)==0)    
-{   
-//--- no current orders - place an order   
-uint res=SendRandomPendingOrder(order_magic);   
-Print("Return code of the trade server ",res);   
-}   
-else // there are orders - delete orders   
-{   
-DeleteAllOrdersByMagic(order_magic);   
-}   
-//---   
-}   
-//+------------------------------------------------------------------+   
-//| Receives the current number of orders with specified ORDER_MAGIC |   
-//+------------------------------------------------------------------+   
-int GetOrdersTotalByMagic(long const magic_number)   
-{   
-ulong order_ticket;   
-int total=0;   
-//--- go through all pending orders   
-for(int i=0;i<OrdersTotal();i++)   
-if((order_ticket=OrderGetTicket(i))>0)   
-if(magic_number==OrderGetInteger(ORDER_MAGIC)) total++;   
-//---   
-return(total);   
-}   
-//+------------------------------------------------------------------+   
-//| Deletes all pending orders with specified ORDER_MAGIC |   
-//+------------------------------------------------------------------+   
-void DeleteAllOrdersByMagic(long const magic_number)   
-{   
-ulong order_ticket;   
-//--- go through all pending orders   
-for(int i=OrdersTotal()-1;i>=0;i--)   
-if((order_ticket=OrderGetTicket(i))>0)   
-//--- order with appropriate ORDER_MAGIC   
-if(magic_number==OrderGetInteger(ORDER_MAGIC))   
-{   
-MqlTradeResult result={};   
-MqlTradeRequest request={};   
-request.order=order_ticket;   
-request.action=TRADE_ACTION_REMOVE;   
-OrderSend(request,result);   
-//--- write the server reply to log   
-Print(__FUNCTION__,": ",result.comment," reply code ",result.retcode);   
-}   
-//---   
-}   
-//+------------------------------------------------------------------+   
-//| Sets a pending order in a random way |   
-//+------------------------------------------------------------------+   
-uint SendRandomPendingOrder(long const magic_number)   
-{   
-//--- prepare a request   
-MqlTradeRequest request={};   
-request.action=TRADE_ACTION_PENDING; // setting a pending order   
-request.magic=magic_number; // ORDER_MAGIC   
-request.symbol=_Symbol; // symbol   
-request.volume=0.1; // volume in 0.1 lots   
-request.sl=0; // Stop Loss is not specified   
-request.tp=0; // Take Profit is not specified    
-//--- form the order type   
-request.type=GetRandomType(); // order type   
-//--- form the price for the pending order   
-request.price=GetRandomPrice(request.type); // open price   
-//--- send a trade request   
-MqlTradeResult result={};   
-OrderSend(request,result);   
-//--- write the server reply to log    
-Print(__FUNCTION__,":",result.comment);   
-if(result.retcode==10016) Print(result.bid,result.ask,result.price);   
-//--- return code of the trade server reply   
-return result.retcode;   
-}   
-//+------------------------------------------------------------------+   
-//| Returns type of a pending order in a random way |   
-//+------------------------------------------------------------------+   
-ENUM_ORDER_TYPE GetRandomType()   
-{   
-int t=MathRand()%4;   
-//--- 0<=t<4   
-switch(t)   
-{   
-case(0):return(ORDER_TYPE_BUY_LIMIT);   
-case(1):return(ORDER_TYPE_SELL_LIMIT);   
-case(2):return(ORDER_TYPE_BUY_STOP);   
-case(3):return(ORDER_TYPE_SELL_STOP);   
-}   
-//--- incorrect value   
-return(WRONG_VALUE);   
-}   
-//+------------------------------------------------------------------+   
-//| Returns price in a random way |   
-//+------------------------------------------------------------------+   
-double GetRandomPrice(ENUM_ORDER_TYPE type)   
-{   
-int t=(int)type;   
-//--- stop levels for the symbol   
-int distance=(int)SymbolInfoInteger(_Symbol,SYMBOL_TRADE_STOPS_LEVEL);   
-//--- receive data of the last tick   
-MqlTick last_tick={};   
-SymbolInfoTick(_Symbol,last_tick);   
-//--- calculate price according to the type   
-double price;   
-if(t==2 || t==5) // ORDER_TYPE_BUY_LIMIT or ORDER_TYPE_SELL_STOP   
-{   
-price=last_tick.bid; // depart from price Bid   
-price=price-(distance+(MathRand()%10)*5)*_Point;   
-}   
-else // ORDER_TYPE_SELL_LIMIT or ORDER_TYPE_BUY_STOP   
-{   
-price=last_tick.ask; // depart from price Ask   
-price=price+(distance+(MathRand()%10)*5)*_Point;   
-}   
-//---   
-return(price);   
-}  
----  
-  
-See also
+### 2. Pending Order (Place Limit Order)
 
-[Trade Operation Types](/en/docs/constants/tradingconstants/enum_trade_request_actions), [Trade Request Structure](/en/docs/constants/structures/mqltraderequest), [Structure of Request Check Results](/en/docs/constants/structures/mqltradecheckresult), [Structure of a Trade Request Result](/en/docs/constants/structures/mqltraderesult)
+```mql5
+MqlTradeRequest request = {};
+MqlTradeResult result = {};
 
-[OrderCheck](/en/docs/trading/ordercheck "OrderCheck")
+request.action = TRADE_ACTION_PENDING;         // Place pending order
+request.symbol = _Symbol;
+request.volume = 0.1;
+request.type = ORDER_TYPE_BUY_LIMIT;           // Buy limit order
 
-[OrderSendAsync](/en/docs/trading/ordersendasync "OrderSendAsync")
+// Calculate price 200 points below current ask
+double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+request.price = NormalizeDouble(ask - 200 * _Point, _Digits);
+
+// Set stop loss and take profit
+request.sl = NormalizeDouble(request.price - 500 * _Point, _Digits);
+request.tp = NormalizeDouble(request.price + 1000 * _Point, _Digits);
+
+request.magic = 123456;
+request.comment = "Buy limit order";
+
+if(OrderSend(request, result)) {
+    if(result.retcode == TRADE_RETCODE_PLACED) {
+        Print("Pending order placed. Ticket: ", result.order);
+    }
+} else {
+    Print("Failed to place pending order: ", result.comment);
+}
+```
+
+### 3. Modify Position (Set Stop Loss/Take Profit)
+
+```mql5
+MqlTradeRequest request = {};
+MqlTradeResult result = {};
+
+ulong positionTicket = 123456;
+
+// Select position to modify
+if(PositionSelectByTicket(positionTicket)) {
+    request.action = TRADE_ACTION_SLTP;            // Modify SL/TP
+    request.position = positionTicket;
+    request.symbol = _Symbol;
+
+    // Calculate new stop loss and take profit
+    double openPrice = PositionGetDouble(POSITION_PRICE_OPEN);
+    request.sl = NormalizeDouble(openPrice - 500 * _Point, _Digits);
+    request.tp = NormalizeDouble(openPrice + 1000 * _Point, _Digits);
+
+    if(OrderSend(request, result)) {
+        if(result.retcode == TRADE_RETCODE_DONE) {
+            Print("Position modified successfully");
+        }
+    } else {
+        Print("Failed to modify position: ", result.comment);
+    }
+}
+```
+
+### 4. Close Position
+
+```mql5
+MqlTradeRequest request = {};
+MqlTradeResult result = {};
+
+ulong positionTicket = 123456;
+
+// Select position to get its properties
+if(PositionSelectByTicket(positionTicket)) {
+    request.action = TRADE_ACTION_DEAL;
+    request.position = positionTicket;
+    request.symbol = PositionGetString(POSITION_SYMBOL);
+    request.volume = PositionGetDouble(POSITION_VOLUME);
+
+    // Determine opposite order type for closing
+    ENUM_POSITION_TYPE posType = (ENUM_POSITION_TYPE)PositionGetInteger(POSITION_TYPE);
+    request.type = (posType == POSITION_TYPE_BUY) ? ORDER_TYPE_SELL : ORDER_TYPE_BUY;
+
+    // Set appropriate closing price
+    if(request.type == ORDER_TYPE_SELL) {
+        request.price = SymbolInfoDouble(request.symbol, SYMBOL_BID);
+    } else {
+        request.price = SymbolInfoDouble(request.symbol, SYMBOL_ASK);
+    }
+
+    request.deviation = 10;
+    request.magic = 123456;
+    request.comment = "Close position";
+
+    if(OrderSend(request, result)) {
+        if(result.retcode == TRADE_RETCODE_DONE) {
+            Print("Position closed successfully");
+        }
+    } else {
+        Print("Failed to close position: ", result.comment);
+    }
+}
+```
+
+### 5. Cancel Pending Order
+
+```mql5
+MqlTradeRequest request = {};
+MqlTradeResult result = {};
+
+ulong orderTicket = 789012;
+
+request.action = TRADE_ACTION_REMOVE;          // Remove pending order
+request.order = orderTicket;                   // Order ticket to cancel
+
+if(OrderSend(request, result)) {
+    if(result.retcode == TRADE_RETCODE_DONE) {
+        Print("Pending order cancelled successfully");
+    }
+} else {
+    Print("Failed to cancel order: ", result.comment);
+}
+```
+
+## Code Examples
+
+### Complete Buy Order with Validation
+
+```mql5
+// Input parameters
+input double LotSize = 0.1;
+input int StopLossPoints = 500;
+input int TakeProfitPoints = 1000;
+input long MagicNumber = 123456;
+
+//+------------------------------------------------------------------+
+//| Open a buy position with proper validation                       |
+//+------------------------------------------------------------------+
+void OpenBuyPosition() {
+    MqlTradeRequest request = {};
+    MqlTradeResult result = {};
+    MqlTradeCheckResult checkResult = {};
+
+    // Prepare the request
+    request.action = TRADE_ACTION_DEAL;
+    request.symbol = _Symbol;
+    request.volume = LotSize;
+    request.type = ORDER_TYPE_BUY;
+    request.price = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+    request.deviation = 10;
+    request.magic = MagicNumber;
+    request.comment = "Buy position";
+
+    // Calculate stop loss and take profit
+    double ask = request.price;
+    double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+    int digits = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
+
+    request.sl = NormalizeDouble(ask - StopLossPoints * point, digits);
+    request.tp = NormalizeDouble(ask + TakeProfitPoints * point, digits);
+
+    // Step 1: Check if trading is allowed
+    if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED)) {
+        Print("Trading is disabled in terminal");
+        return;
+    }
+
+    // Step 2: Check the order before sending
+    if(!OrderCheck(request, checkResult)) {
+        Print("Order check failed:");
+        Print("  Retcode: ", checkResult.retcode);
+        Print("  Comment: ", checkResult.comment);
+        return;
+    }
+
+    // Step 3: Send the order
+    ResetLastError();
+    if(!OrderSend(request, result)) {
+        Print("OrderSend failed:");
+        Print("  Error code: ", GetLastError());
+        Print("  Retcode: ", result.retcode);
+        Print("  Comment: ", result.comment);
+        return;
+    }
+
+    // Step 4: Check the result
+    if(result.retcode == TRADE_RETCODE_DONE) {
+        Print("Position opened successfully!");
+        Print("  Order ticket: ", result.order);
+        Print("  Deal ticket: ", result.deal);
+        Print("  Volume: ", result.volume);
+        Print("  Price: ", result.price);
+    } else if(result.retcode == TRADE_RETCODE_PLACED) {
+        Print("Order placed successfully!");
+        Print("  Order ticket: ", result.order);
+    } else {
+        Print("Order returned unexpected result:");
+        Print("  Retcode: ", result.retcode);
+        Print("  Comment: ", result.comment);
+    }
+}
+```
+
+### Simple Market Order Function
+
+```mql5
+//+------------------------------------------------------------------+
+//| Open a market order                                              |
+//+------------------------------------------------------------------+
+ulong OpenMarketOrder(ENUM_ORDER_TYPE orderType, double volume) {
+    MqlTradeRequest request = {};
+    MqlTradeResult result = {};
+
+    // Prepare request
+    request.action = TRADE_ACTION_DEAL;
+    request.symbol = _Symbol;
+    request.volume = volume;
+    request.type = orderType;
+    request.deviation = 10;
+    request.magic = 123456;
+    request.comment = "Market order";
+
+    // Set price based on order type
+    if(orderType == ORDER_TYPE_BUY) {
+        request.price = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+    } else if(orderType == ORDER_TYPE_SELL) {
+        request.price = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+    } else {
+        Print("Invalid order type for market order");
+        return 0;
+    }
+
+    // Send order
+    if(OrderSend(request, result)) {
+        if(result.retcode == TRADE_RETCODE_DONE) {
+            Print("Order executed. Ticket: ", result.order);
+            return result.order;
+        } else {
+            Print("Order failed. Retcode: ", result.retcode, " Comment: ", result.comment);
+        }
+    } else {
+        Print("OrderSend failed. Comment: ", result.comment);
+    }
+
+    return 0;
+}
+
+// Usage example:
+void OnStart() {
+    ulong ticket = OpenMarketOrder(ORDER_TYPE_BUY, 0.1);
+    if(ticket > 0) {
+        Print("Position opened with ticket: ", ticket);
+    }
+}
+```
+
+## Error Handling
+
+### Common Return Codes
+
+| Return Code | Value | Description |
+|-------------|-------|-------------|
+| `TRADE_RETCODE_DONE` | 0 | Request completed successfully |
+| `TRADE_RETCODE_PLACED` | 10009 | Order placed |
+| `TRADE_RETCODE_NO_MONEY` | 10004 | Not enough money |
+| `TRADE_RETCODE_MARKET_CLOSED` | 10006 | Market is closed |
+| `TRADE_RETCODE_REQUOTE` | 10004 | Requote received |
+| `TRADE_RETCODE_INVALID_VOLUME` | 10013 | Invalid volume |
+| `TRADE_RETCODE_INVALID_PRICE` | 10015 | Invalid price |
+| `TRADE_RETCODE_INVALID_STOPS` | 10016 | Invalid stops |
+| `TRADE_RETCODE_POSITION_CLOSED` | 10011 | Position already closed |
+
+### Error Handling Example
+
+```mql5
+//+------------------------------------------------------------------+
+//| Handle order errors                                              |
+//+------------------------------------------------------------------+
+void HandleOrderError(uint retcode) {
+    switch(retcode) {
+        case TRADE_RETCODE_DONE:
+            Print("Success: Order executed");
+            break;
+        case TRADE_RETCODE_PLACED:
+            Print("Success: Order placed");
+            break;
+        case TRADE_RETCODE_NO_MONEY:
+            Print("Error: Not enough money to execute order");
+            break;
+        case TRADE_RETCODE_MARKET_CLOSED:
+            Print("Error: Market is closed");
+            break;
+        case TRADE_RETCODE_REQUOTE:
+            Print("Error: Requote - price changed");
+            break;
+        case TRADE_RETCODE_INVALID_VOLUME:
+            Print("Error: Invalid volume - check min/max volume");
+            break;
+        case TRADE_RETCODE_INVALID_PRICE:
+            Print("Error: Invalid price - normalize properly");
+            break;
+        case TRADE_RETCODE_INVALID_STOPS:
+            Print("Error: Invalid stops - check minimum distance");
+            break;
+        default:
+            Print("Error: Unknown return code: ", retcode);
+            break;
+    }
+}
+```
+
+## Best Practices
+
+### 1. Always Validate Before Sending
+
+```mql5
+MqlTradeCheckResult checkResult;
+if(!OrderCheck(request, checkResult)) {
+    Print("Insufficient funds or invalid parameters");
+    Print("Balance: ", checkResult.balance);
+    Print("Equity: ", checkResult.equity);
+    Print("Margin: ", checkResult.margin);
+    return;
+}
+```
+
+### 2. Normalize Prices Properly
+
+```mql5
+// Get symbol digits
+int digits = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
+
+// Normalize all price values
+double price = NormalizeDouble(ask, digits);
+double sl = NormalizeDouble(ask - 500 * _Point, digits);
+double tp = NormalizeDouble(ask + 1000 * _Point, digits);
+
+request.price = price;
+request.sl = sl;
+request.tp = tp;
+```
+
+### 3. Check Minimum Stop Level
+
+```mql5
+// Get minimum stop level
+int stopLevel = (int)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL);
+
+// Ensure stops are at minimum distance
+double openPrice = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+double minSL = openPrice - stopLevel * _Point;
+double minTP = openPrice + stopLevel * _Point;
+
+// Adjust if necessary
+if(request.sl > minSL) {
+    Print("Stop loss too close to current price");
+}
+```
+
+### 4. Use Magic Numbers
+
+```mql5
+// Define unique magic number for your EA
+input long EA_MAGIC = 123456;
+
+// Always set magic number
+request.magic = EA_MAGIC;
+
+// This allows filtering positions by EA
+```
+
+### 5. Log All Trading Activity
+
+```mql5
+if(OrderSend(request, result)) {
+    Print("Order sent successfully");
+    Print("  Action: ", request.action);
+    Print("  Type: ", request.type);
+    Print("  Volume: ", request.volume);
+    Print("  Price: ", request.price);
+    Print("  Result: ", result.retcode);
+    Print("  Order: ", result.order);
+    Print("  Deal: ", result.deal);
+}
+```
+
+## See Also
+
+- [OrderCheck](ordercheck.md) - Validate orders before sending
+- [OrderCalcMargin](ordercalcmargin.md) - Calculate required margin
+- [Trading Functions](trading_functions.md) - Overview of trading functions
+- [Trade Actions](trade_actions.md) - Detailed trade action types
+- [Market Information](market_info.md) - Symbol properties and pricing
+
+**Official Documentation:** [MQL5 OrderSend](https://www.mql5.com/en/docs/trading/ordersend)

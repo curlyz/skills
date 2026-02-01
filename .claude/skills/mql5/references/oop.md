@@ -1,67 +1,1267 @@
 ---
-title: Object-Oriented Programming
-source: https://www.mql5.com/en/docs/basis/oop
+title: Object-Oriented Programming in MQL5
+description: Complete guide to OOP concepts including classes, structures, inheritance, polymorphism, virtual functions, and best practices
+source: https://www.mql5.com/en/docs/basis/types/classes
 fetched: 2025-02-01
+category: Language
 ---
 
-# Object-Oriented Programming
+# Object-Oriented Programming in MQL5
 
-**
+## Table of Contents
 
-* Encapsulation and Extensibility of Types
-* Inheritance
-* Polymorphism
-* Overload
-* Virtual Functions
-* Static Members of a Class
-* Function templates
-* Class templates
-* Abstract Classes
+1. [Introduction](#introduction)
+2. [Structures](#structures)
+3. [Classes](#classes)
+4. [Access Specifiers](#access-specifiers)
+5. [Constructors and Destructors](#constructors-and-destructors)
+6. [Class Methods](#class-methods)
+7. [Inheritance](#inheritance)
+8. [Polymorphism](#polymorphism)
+9. [Virtual Functions](#virtual-functions)
+10. [Abstract Classes](#abstract-classes)
+11. [Interfaces](#interfaces)
+12. [Operator Overloading](#operator-overloading)
+13. [Static Members](#static-members)
+14. [Function Templates](#function-templates)
+15. [Class Templates](#class-templates)
+16. [Memory Management](#memory-management)
+17. [Best Practices](#best-practices)
+18. [See Also](#see-also)
 
-# Object-Oriented Programming
+---
 
-Object-oriented programming (OOP) is programming primarily focused on data, while data and behavior are being inseparably linked. Data and behavior together constitute a class, while objects are class instances.
+## Introduction
 
-The components of the object-oriented approach are:
+Object-oriented programming (OOP) is programming primarily focused on data, while data and behavior are being inseparably linked. Data and behavior together constitute a **class**, while **objects** are class instances.
 
-* Encapsulation and type extensibility
+### Key OOP Components
 
-* Inheritance
+- **Encapsulation**: Combining data and behavior, hiding implementation details
+- **Inheritance**: Creating new types from existing ones
+- **Polymorphism**: Different behaviors for the same interface
+- **Abstraction**: Modeling real-world concepts
 
-* Polymorphism
+---
 
-* Overloading
+## Structures
 
-* Virtual functions
+A **structure** is a set of elements of any type (except `void`). Structures combine logically related data of different types.
 
-OOP considers computation as modeling of behavior. The modeled item is the object represented by computational abstractions. Suppose we want to write a well known game "Tetris". To do this, we must learn how to model the appearance of random shapes composed of four squares joined together by edges. Also we need to regulate the falling speed of shapes, define operations of rotation and shift of shapes. Moving of shapes on the screen is limited by the well's boundaries, this requirement must also be modeled. Besides that, filled rows of cubes must be destroyed and achieved points must be counted.
+### Structure Declaration
 
-Thus, this easy-to-understand game requires the creation of several models - shape model, well model, shape movement model and so on. All these models are abstractions, represented by calculations in the computer. To describe these models, the concept of Abstract Data Type, ADT (or complex data type) is used. Strictly speaking, the model of the "shapes" motion in the DOM is not a data type, but it is a set of operations on the "shape" data type, using the restrictions of the "well" data type.
+```mql5
+struct structure_name
+{
+    elements_description
+};
+```
 
-Objects are class variables. Object-oriented programming allows you to easily create and use ADT. Object-oriented programming uses the inheritance mechanism. The benefit of inheritance is in the fact that it allows obtaining derivative types from data types already defined by a user.
+### Simple Structures
 
-For example, to create Tetris shapes, it's convenient to create a base class Shape first. The other classes representing all seven possible shape types can be derived on its basis. Behavior of shapes is defined in the base class, while implementation of behavior of each separate shape is defined in derivative classes.
+Structures without strings, class objects, pointers, or dynamic arrays are called **simple structures**. They can be:
+- Passed as parameters to imported DLL functions
+- Copied only between objects of the same type or inheritance lineage
 
-In OOP objects are responsible for their behavior. ADT developer should include a code to describe any behavior that would normally be expected from the corresponding objects. The fact that the object itself is responsible for its behavior, greatly simplifies the task of programming for the user of this object.
+**Example: Trade Settings Structure**
 
-If we want to draw a shape on the screen, we need to know where the center will be and how to draw it. If a separate shape knows how to draw itself, the programmer should send a "draw" message when using such a shape.
+```mql5
+struct TradeSettings
+{
+    double take;        // Take profit price
+    double stop;        // Stop loss price
+    uchar  slippage;    // Acceptable slippage (0-255)
+};
 
-The MQL5 Language is a C++ like, and it also has the encapsulation mechanism for the implementation of ADT. On the one hand encapsulation combines the internal details of the implementation of a particular type, and on the other hand it combines externally accessible functions that can influence objects of this type. Implementation details may be inaccessible for a program that uses this type.
+// Initialize with values
+TradeSettings my_settings = {0.0, 0.0, 5};
 
-The concept of OOP has a set of related concepts, including the following:
+// Access members
+my_settings.take = 1.2500;
+my_settings.stop = 1.2450;
+```
 
-* Simulation of actions from the real world
+### Structure Alignment (pack)
 
-* User-defined data types
+The `pack` attribute controls field alignment in memory:
 
-* Hiding the implementation details
+```mql5
+// Default: pack(1) - no padding, fields follow each other
+struct SimpleStruct pack()
+{
+    char   c;  // 1 byte
+    short  s;  // 2 bytes
+    int    i;  // 4 bytes
+    double d;  // 8 bytes
+}; // Total size: 15 bytes
 
-* Possibility of the code reuse through inheritance
+// With 4-byte alignment
+struct AlignedStruct pack(4)
+{
+    char   c;  // 1 byte + 3 bytes padding
+    short  s;  // 2 bytes + 2 bytes padding
+    int    i;  // 4 bytes
+    double d;  // 8 bytes
+}; // Total size: 16 bytes
 
-* Interpretation of function calls during execution
+// Get member offset
+Print("offset of d: ", offsetof(AlignedStruct, d));
+```
 
-Some of these concepts are rather vague, some are abstract, others are general.
+**Best Practice**: Order members by size (largest first) to minimize padding:
 
-Conditional Compilation (#ifdef, #ifndef, #else, #endif)
+```mql5
+struct OptimalStruct pack(4)
+{
+    double d;  // 8 bytes - aligned
+    int    i;  // 4 bytes - aligned
+    short  s;  // 2 bytes - aligned
+    char   c;  // 1 byte + 1 byte padding
+}; // Total size: 16 bytes (minimal waste)
+```
 
-Encapsulation and Extensibility of Types
+### Final Specifier
+
+Prevent inheritance from a structure:
+
+```mql5
+struct Settings final
+{
+    int    max_orders;
+    double lot_size;
+};
+
+// Compiler error: cannot inherit from 'Settings'
+// struct TradeSettings : Settings { };
+```
+
+### Structure Copying Rules
+
+```mql5
+struct Animal
+{
+    int  legs;
+    bool tail;
+};
+
+struct Dog : Animal
+{
+    bool hunting;
+};
+
+struct Cat : Animal
+{
+    bool home;
+};
+
+void OnStart()
+{
+    Dog dog;
+    Cat cat;
+    Animal animal;
+
+    // Allowed: same type or lineage
+    dog = animal;  // OK: Animal -> Dog
+    animal = dog;  // OK: Dog -> Animal
+
+    // Error: unrelated structures in lineage
+    // cat = dog;   // Compiler error!
+}
+```
+
+---
+
+## Classes
+
+**Classes** differ from structures in key ways:
+
+| Feature | Class | Structure |
+|---------|-------|-----------|
+| Keyword | `class` | `struct` |
+| Default access | `private` | `public` |
+| Virtual functions | Yes | No |
+| `new` operator | Yes | No |
+| Inheritance | From classes only | From structures only |
+
+### Basic Class Declaration
+
+```mql5
+class CMyClass
+{
+private:
+    int    m_value;      // Member variable (m_ prefix)
+
+public:
+    // Constructor
+    CMyClass() { m_value = 0; }
+
+    // Destructor
+    ~CMyClass() { Print("Object destroyed"); }
+
+    // Method
+    void SetValue(int v) { m_value = v; }
+    int  GetValue()      { return m_value; }
+};
+```
+
+---
+
+## Access Specifiers
+
+Control visibility of class members:
+
+- **`public`**: Accessible from anywhere
+- **`protected`**: Accessible within class and derived classes
+- **`private`**: Accessible only within the class
+
+```mql5
+class CAccount
+{
+private:
+    double m_balance;        // Hidden internal state
+
+protected:
+    bool   VerifyAmount(double amount);  // Internal use
+
+public:
+    bool   Deposit(double amount);
+    bool   Withdraw(double amount);
+    double GetBalance();      // Read-only access
+};
+```
+
+**Best Practices**:
+- Make data members `private`
+- Provide public getter/setter methods
+- Use `protected` for methods needed by derived classes
+
+### Delete Specifier
+
+Prevent use of specific functions:
+
+```mql5
+class CSecureClass
+{
+public:
+    void SetValue(double v) { m_value = v; }
+
+    // Disable int overload
+    void SetValue(int) = delete;
+
+    // Disable copy assignment
+    void operator=(const CSecureClass&) = delete;
+
+private:
+    double m_value;
+};
+
+void OnStart()
+{
+    CSecureClass obj;
+    obj.SetValue(3.14);   // OK
+    // obj.SetValue(3);     // Error: deleted function
+}
+```
+
+---
+
+## Constructors and Destructors
+
+### Constructors
+
+Special functions called when objects are created:
+
+```mql5
+class CPerson
+{
+private:
+    string m_first_name;
+    string m_last_name;
+
+public:
+    // Default constructor
+    CPerson() { Print("Default constructor"); }
+
+    // Parametric constructor
+    CPerson(string first, string last)
+    {
+        m_first_name = first;
+        m_last_name = last;
+    }
+
+    // Constructor with initialization list
+    CPerson(string full_name) : m_first_name(""), m_last_name("")
+    {
+        // Parse full_name into first/last
+        int pos = StringFind(full_name, " ");
+        if(pos > 0)
+        {
+            m_first_name = StringSubstr(full_name, 0, pos);
+            m_last_name = StringSubstr(full_name, pos + 1);
+        }
+    }
+};
+```
+
+**Constructor Types**:
+- **Default**: No parameters
+- **Parametric**: With parameters
+- **Copy**: Takes reference to same type
+- **Initialization list**: Efficient member initialization
+
+### Constructor with Initialization List
+
+```mql5
+class CFastInit
+{
+private:
+    int    m_id;
+    double m_value;
+
+public:
+    // Efficient: initializes members directly
+    CFastInit(int id, double val) : m_id(id), m_value(val)
+    {
+        // Members already initialized
+    }
+
+    // Less efficient: default init then assign
+    CFastInit(int id, double val)
+    {
+        m_id = id;        // Assignment, not initialization
+        m_value = val;
+    }
+};
+```
+
+### Destructor
+
+Called when object is destroyed:
+
+```mql5
+class CResourceManager
+{
+private:
+    int m_handle;
+
+public:
+    CResourceManager() { m_handle = FileOpen("data.bin", FILE_READ); }
+
+    ~CResourceManager()
+    {
+        if(m_handle != INVALID_HANDLE)
+            FileClose(m_handle);
+        Print("Resource cleaned up");
+    }
+};
+```
+
+**Key Points**:
+- Destructors are always virtual in MQL5
+- Called automatically for stack objects
+- Must call `delete` for dynamic objects
+
+---
+
+## Class Methods
+
+### Defining Methods
+
+**Inside class** (inline):
+
+```mql5
+class CPoint
+{
+private:
+    int m_x, m_y;
+
+public:
+    int GetX() { return m_x; }  // Inline method
+    int GetY() { return m_y; }
+};
+```
+
+**Outside class**:
+
+```mql5
+class CPoint
+{
+private:
+    int m_x, m_y;
+
+public:
+    int GetX();
+    int GetY();
+};
+
+// Method definition outside class
+int CPoint::GetX()
+{
+    return m_x;
+}
+
+int CPoint::GetY()
+{
+    return m_y;
+}
+```
+
+### Const Methods
+
+Methods that don't modify the object:
+
+```mql5
+class CReadOnlyData
+{
+private:
+    double m_value;
+
+public:
+    // Const method - promises not to modify object
+    double GetValue() const { return m_value; }
+
+    // Non-const method - can modify object
+    void SetValue(double v) { m_value = v; }
+};
+```
+
+### This Pointer
+
+Reference to the current object:
+
+```mql5
+class CNumber
+{
+private:
+    int m_value;
+
+public:
+    CNumber& SetValue(int v)
+    {
+        m_value = v;
+        return this;  // Return reference for chaining
+    }
+};
+
+void OnStart()
+{
+    CNumber num;
+    num.SetValue(10).SetValue(20);  // Method chaining
+}
+```
+
+---
+
+## Inheritance
+
+Creating new classes from existing ones:
+
+```mql5
+// Base class
+class CAnimal
+{
+protected:
+    string m_name;
+
+public:
+    CAnimal(string name) : m_name(name) {}
+    virtual void Sound() { Print("Unknown sound"); }
+};
+
+// Derived class
+class CDog : public CAnimal
+{
+public:
+    CDog(string name) : CAnimal(name) {}
+
+    // Override base method
+    void Sound() override
+    {
+        Print(m_name + " says: Woof!");
+    }
+};
+
+// Another derived class
+class CCat : public CAnimal
+{
+public:
+    CCat(string name) : CAnimal(name) {}
+
+    void Sound() override
+    {
+        Print(m_name + " says: Meow!");
+    }
+};
+```
+
+### Inheritance Access
+
+```mql5
+class Base
+{
+public:
+    int    public_var;
+protected:
+    int    protected_var;
+private:
+    int    private_var;
+};
+
+// public inheritance
+class PublicDerived : public Base
+{
+    // public_var -> public
+    // protected_var -> protected
+    // private_var -> inaccessible
+};
+
+// protected inheritance
+class ProtectedDerived : protected Base
+{
+    // public_var -> protected
+    // protected_var -> protected
+    // private_var -> inaccessible
+};
+
+// private inheritance
+class PrivateDerived : private Base
+{
+    // public_var -> private
+    // protected_var -> private
+    // private_var -> inaccessible
+};
+```
+
+### Calling Base Class Constructors
+
+```mql5
+class Base
+{
+public:
+    Base(int x) { Print("Base constructor: ", x); }
+};
+
+class Derived : public Base
+{
+public:
+    Derived() : Base(42)  // Must call base constructor
+    {
+        Print("Derived constructor");
+    }
+};
+```
+
+---
+
+## Polymorphism
+
+Different behaviors through the same interface:
+
+```mql5
+class CShape
+{
+public:
+    virtual double GetArea() = 0;  // Pure virtual
+};
+
+class CCircle : public CShape
+{
+private:
+    double m_radius;
+
+public:
+    CCircle(double r) : m_radius(r) {}
+
+    double GetArea() override
+    {
+        return M_PI * m_radius * m_radius;
+    }
+};
+
+class CRectangle : public CShape
+{
+private:
+    double m_width, m_height;
+
+public:
+    CRectangle(double w, double h) : m_width(w), m_height(h) {}
+
+    double GetArea() override
+    {
+        return m_width * m_height;
+    }
+};
+
+void OnStart()
+{
+    CShape* shapes[2];
+    shapes[0] = new CCircle(5.0);
+    shapes[1] = new CRectangle(3.0, 4.0);
+
+    // Polymorphic calls
+    for(int i = 0; i < 2; i++)
+    {
+        Print("Area: ", shapes[i].GetArea());
+    }
+
+    // Cleanup
+    for(int i = 0; i < 2; i++)
+        delete shapes[i];
+}
+```
+
+---
+
+## Virtual Functions
+
+Enable runtime method dispatch:
+
+```mql5
+class CBase
+{
+public:
+    // Virtual function - can be overridden
+    virtual void Execute()
+    {
+        Print("Base execution");
+    }
+
+    // Pure virtual - must be overridden
+    virtual void Initialize() = 0;
+};
+
+class CDerived : public CBase
+{
+public:
+    // Override virtual function
+    void Execute() override
+    {
+        Print("Derived execution");
+    }
+
+    // Must implement pure virtual
+    void Initialize() override
+    {
+        Print("Derived initialized");
+    }
+};
+```
+
+**Virtual vs Non-Virtual**:
+
+```mql5
+class CBase
+{
+public:
+    virtual void    VirtualMethod()   { Print("Base virtual"); }
+    void            NonVirtualMethod() { Print("Base non-virtual"); }
+};
+
+class CDerived : public CBase
+{
+public:
+    void    VirtualMethod()   override { Print("Derived virtual"); }
+    void    NonVirtualMethod()         { Print("Derived non-virtual"); }
+};
+
+void OnStart()
+{
+    CDerived derived;
+    CBase*   base_ptr = &derived;
+
+    derived.VirtualMethod();      // "Derived virtual"
+    derived.NonVirtualMethod();   // "Derived non-virtual"
+
+    base_ptr.VirtualMethod();     // "Derived virtual" (polymorphic)
+    base_ptr.NonVirtualMethod();  // "Base non-virtual" (static binding)
+}
+```
+
+---
+
+## Abstract Classes
+
+Classes with at least one pure virtual function:
+
+```mql5
+// Abstract class - cannot be instantiated
+class CInstrument
+{
+protected:
+    string m_symbol;
+
+public:
+    CInstrument(string symbol) : m_symbol(symbol) {}
+
+    // Pure virtual function
+    virtual double GetPrice() = 0;
+    virtual void    Update() = 0;
+
+    // Regular method with implementation
+    string GetSymbol() { return m_symbol; }
+};
+
+// Concrete class - implements all pure virtual functions
+class CForexInstrument : public CInstrument
+{
+private:
+    double m_bid, m_ask;
+
+public:
+    CForexInstrument(string symbol) : CInstrument(symbol)
+    {
+        m_bid = 0;
+        m_ask = 0;
+    }
+
+    double GetPrice() override
+    {
+        return (m_bid + m_ask) / 2.0;
+    }
+
+    void Update() override
+    {
+        // Update prices from market
+        SymbolInfoTick(m_symbol, m_last_tick);
+        m_bid = m_last_tick.bid;
+        m_ask = m_last_tick.ask;
+    }
+
+private:
+    MqlTick m_last_tick;
+};
+
+void OnStart()
+{
+    // CInstrument instrument;  // Error: cannot instantiate abstract class
+
+    CForexInstrument eurusd("EURUSD");
+    eurusd.Update();
+    Print("EURUSD Price: ", eurusd.GetPrice());
+}
+```
+
+---
+
+## Interfaces
+
+Pure abstract classes with no data members:
+
+```mql5
+// Interface defines contract
+interface ITradable
+{
+    bool CanTrade();           // Check if trading allowed
+    bool OpenPosition();       // Open position
+    bool ClosePosition();      // Close position
+};
+
+// Multiple interface implementation
+class CExpertAdvisor : public ITradable
+{
+private:
+    bool m_is_active;
+
+public:
+    CExpertAdvisor() { m_is_active = true; }
+
+    // Implement interface methods
+    bool CanTrade() override
+    {
+        return m_is_active && TerminalInfoInteger(TERMINAL_TRADE_ALLOWED);
+    }
+
+    bool OpenPosition() override
+    {
+        if(!CanTrade())
+            return false;
+
+        // Trading logic here
+        Print("Position opened");
+        return true;
+    }
+
+    bool ClosePosition() override
+    {
+        // Close logic here
+        Print("Position closed");
+        return true;
+    }
+};
+
+void OnStart()
+{
+    ITradable* bot = new CExpertAdvisor();
+
+    if(bot.CanTrade())
+        bot.OpenPosition();
+
+    delete bot;
+}
+```
+
+**Interface Rules**:
+- Cannot have data members
+- Cannot have constructors/destructors
+- All methods are implicitly `public` and `virtual`
+- Can inherit from other interfaces
+- Classes can implement multiple interfaces
+
+---
+
+## Operator Overloading
+
+Define custom behavior for operators:
+
+```mql5
+class CComplex
+{
+private:
+    double m_real;
+    double m_imag;
+
+public:
+    CComplex(double r = 0, double i = 0) : m_real(r), m_imag(i) {}
+
+    // Addition operator
+    CComplex operator+(const CComplex& other) const
+    {
+        return CComplex(m_real + other.m_real, m_imag + other.m_imag);
+    }
+
+    // Equality operator
+    bool operator==(const CComplex& other) const
+    {
+        return (m_real == other.m_real) && (m_imag == other.m_imag);
+    }
+
+    // Assignment operator
+    CComplex& operator=(const CComplex& other)
+    {
+        if(this != &other)  // Self-assignment check
+        {
+            m_real = other.m_real;
+            m_imag = other.m_imag;
+        }
+        return this;
+    }
+
+    // Index operator for arrays
+    double& operator[](int index)
+    {
+        if(index == 0)
+            return m_real;
+        else
+            return m_imag;
+    }
+
+    string ToString() const
+    {
+        return StringFormat("%.2f + %.2fi", m_real, m_imag);
+    }
+};
+
+void OnStart()
+{
+    CComplex c1(3, 4);
+    CComplex c2(1, 2);
+
+    CComplex c3 = c1 + c2;  // Uses operator+
+    Print("c3 = ", c3.ToString());  // "4.00 + 6.00i"
+
+    if(c1 == c2)
+        Print("Equal");
+    else
+        Print("Not equal");
+
+    c3[0] = 10;  // Set real part
+}
+```
+
+---
+
+## Static Members
+
+Shared among all instances:
+
+```mql5
+class CCounter
+{
+private:
+    static int s_count;      // Static member - one copy for all objects
+    int       m_id;          // Instance member - unique per object
+
+public:
+    CCounter()
+    {
+        s_count++;           // Increment shared counter
+        m_id = s_count;      // Assign unique ID
+    }
+
+    ~CCounter()
+    {
+        s_count--;           // Decrement shared counter
+    }
+
+    int GetID() const { return m_id; }
+
+    // Static method - can access only static members
+    static int GetCount()
+    {
+        return s_count;
+    }
+};
+
+// Initialize static member outside class
+int CCounter::s_count = 0;
+
+void OnStart()
+{
+    Print("Initial count: ", CCounter.GetCount());  // 0
+
+    CCounter* c1 = new CCounter();
+    CCounter* c2 = new CCounter();
+
+    Print("c1 ID: ", c1.GetID());        // 1
+    Print("c2 ID: ", c2.GetID());        // 2
+    Print("Count: ", CCounter.GetCount()); // 2
+
+    delete c1;
+    Print("After delete c1: ", CCounter.GetCount()); // 1
+
+    delete c2;
+    Print("After delete c2: ", CCounter.GetCount()); // 0
+}
+```
+
+**Static Use Cases**:
+- Counting instances
+- Shared configuration
+- Factory methods
+- Utility functions
+
+---
+
+## Function Templates
+
+Generic functions working with multiple types:
+
+```mql5
+// Template function to find maximum
+template<typename T>
+T Max(T a, T b)
+{
+    return (a > b) ? a : b;
+}
+
+// Template function for array sorting
+template<typename T>
+void SortArray(T& arr[], int count = 0)
+{
+    if(count == 0)
+        count = ArraySize(arr);
+
+    for(int i = 0; i < count - 1; i++)
+    {
+        for(int j = i + 1; j < count; j++)
+        {
+            if(arr[i] > arr[j])
+            {
+                T temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+    }
+}
+
+void OnStart()
+{
+    // Works with int
+    int i1 = 10, i2 = 20;
+    Print("Max int: ", Max(i1, i2));  // 20
+
+    // Works with double
+    double d1 = 3.14, d2 = 2.71;
+    Print("Max double: ", Max(d1, d2));  // 3.14
+
+    // Works with arrays
+    int int_arr[] = {5, 2, 8, 1, 9};
+    SortArray(int_arr);
+    Print("Sorted: ", int_arr[0], ", ", int_arr[1]);
+}
+```
+
+---
+
+## Class Templates
+
+Generic classes:
+
+```mql5
+// Template class for a simple container
+template<typename T>
+class CContainer
+{
+private:
+    T     m_items[];
+    int   m_size;
+
+public:
+    CContainer() { m_size = 0; }
+
+    void Add(T item)
+    {
+        ArrayResize(m_items, m_size + 1);
+        m_items[m_size] = item;
+        m_size++;
+    }
+
+    T Get(int index)
+    {
+        if(index >= 0 && index < m_size)
+            return m_items[index];
+        return (T)0;  // Default value
+    }
+
+    int GetSize() { return m_size; }
+};
+
+void OnStart()
+{
+    // Container of integers
+    CContainer<int> int_container;
+    int_container.Add(10);
+    int_container.Add(20);
+    Print("Int container size: ", int_container.GetSize());  // 2
+    Print("Value at 0: ", int_container.Get(0));  // 10
+
+    // Container of doubles
+    CContainer<double> dbl_container;
+    dbl_container.Add(1.5);
+    dbl_container.Add(2.5);
+    Print("Double container size: ", dbl_container.GetSize());  // 2
+    Print("Value at 1: ", dbl_container.Get(1));  // 2.5
+}
+```
+
+---
+
+## Memory Management
+
+### Stack vs Heap
+
+```mql5
+class CMyClass
+{
+public:
+    int value;
+
+    CMyClass() { value = 0; Print("Constructor"); }
+    ~CMyClass() { Print("Destructor"); }
+};
+
+void OnStart()
+{
+    // Stack allocation - automatic cleanup
+    CMyClass stack_obj;
+    stack_obj.value = 10;
+    // Destructor called automatically when function exits
+
+    // Heap allocation - manual cleanup required
+    CMyClass* heap_obj = new CMyClass();
+    heap_obj.value = 20;
+
+    // Must delete manually
+    delete heap_obj;
+}
+```
+
+### Dynamic Arrays of Objects
+
+```mql5
+class CPoint
+{
+public:
+    int x, y;
+
+    CPoint() { x = 0; y = 0; }
+};
+
+void OnStart()
+{
+    // Static array of objects
+    CPoint points[5];  // Requires default constructor
+
+    // Dynamic array of objects
+    CPoint* dynamic_points[];
+    ArrayResize(dynamic_points, 10);
+
+    for(int i = 0; i < 10; i++)
+    {
+        dynamic_points[i] = new CPoint();
+        dynamic_points[i].x = i;
+        dynamic_points[i].y = i * 2;
+    }
+
+    // Must free memory
+    for(int i = 0; i < 10; i++)
+        delete dynamic_points[i];
+
+    ArrayFree(dynamic_points);
+}
+```
+
+### Pointers and References
+
+```mql5
+class CNode
+{
+public:
+    int    value;
+    CNode* next;
+
+    CNode(int v) : value(v), next(NULL) {}
+};
+
+void OnStart()
+{
+    // Create linked list
+    CNode* head = new CNode(1);
+    head.next = new CNode(2);
+    head.next.next = new CNode(3);
+
+    // Traverse and print
+    CNode* current = head;
+    while(current != NULL)
+    {
+        Print("Value: ", current.value);
+        current = current.next;
+    }
+
+    // Cleanup
+    current = head;
+    while(current != NULL)
+    {
+        CNode* temp = current;
+        current = current.next;
+        delete temp;
+    }
+}
+```
+
+---
+
+## Best Practices
+
+### Design Principles
+
+1. **Encapsulation**
+   - Make data members `private`
+   - Provide public accessor methods
+   - Hide implementation details
+
+2. **Inheritance**
+   - Use for "is-a" relationships
+   - Prefer composition over inheritance
+   - Declare virtual destructors for base classes
+
+3. **Polymorphism**
+   - Use virtual functions for runtime dispatch
+   - Override virtual methods with `override` keyword
+   - Use interfaces for pure contracts
+
+4. **Memory Management**
+   - Always initialize pointers to `NULL`
+   - Check for `NULL` before dereferencing
+   - Match every `new` with `delete`
+   - Use RAII (Resource Acquisition Is Initialization)
+
+### Naming Conventions
+
+```mql5
+class COrderManager  // Classes start with C
+{
+private:
+    int    m_order_id;      // Member variables: m_prefix
+    double m_entry_price;
+
+public:
+    bool    CreateOrder();  // Methods: PascalCase
+    int     GetOrderId() const;
+};
+```
+
+### Error Handling
+
+```mql5
+class CSafeOperation
+{
+private:
+    int m_handle;
+
+public:
+    bool OpenFile(string filename)
+    {
+        m_handle = FileOpen(filename, FILE_READ|FILE_WRITE);
+
+        if(m_handle == INVALID_HANDLE)
+        {
+            Print("Error opening file: ", GetLastError());
+            return false;
+        }
+
+        return true;
+    }
+
+    void CloseFile()
+    {
+        if(m_handle != INVALID_HANDLE)
+        {
+            FileClose(m_handle);
+            m_handle = INVALID_HANDLE;
+        }
+    }
+};
+```
+
+### Performance Tips
+
+1. **Pass by reference** for large objects:
+   ```mql5
+   void ProcessObject(const CBigObject& obj);  // Efficient
+   void ProcessObject(CBigObject obj);         // Copies object
+   ```
+
+2. **Use initialization lists** in constructors:
+   ```mql5
+   CFastClass(int x) : m_x(x) {}  // Direct initialization
+   ```
+
+3. **Prevent unnecessary copying** with `delete` specifier:
+   ```mql5
+   void operator=(const MyClass&) = delete;  // Disable assignment
+   ```
+
+4. **Use const** for read-only methods:
+   ```mql5
+   int GetValue() const { return m_value; }
+   ```
+
+---
+
+## See Also
+
+### Official Documentation
+- [MQL5 Structures and Classes](https://www.mql5.com/en/docs/basis/types/classes)
+- [MQL5 Object-Oriented Programming](https://www.mql5.com/en/docs/basis/oop)
+
+### Related Reference Files
+- [Trading Functions](trading_functions.md)
+- [String Functions](strings.md)
+- [Indicators](indicators.md)
+
+### Additional Resources
+- **Object-Oriented Design Patterns**: Singleton, Factory, Observer
+- **MQL5 Standard Library**: Check `MQL5/Include` directory
+- **Code Samples**: MQL5 Community for real-world implementations

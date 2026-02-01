@@ -2,26 +2,22 @@
 title: Data Types
 source: https://www.mql5.com/en/docs/basis/types
 fetched: 2025-02-01
+category: Language
 ---
 
 # Data Types
 
-**
+## Table of Contents
+- [Overview](#overview)
+- [Basic Types](#basic-types)
+- [Complex Types](#complex-types)
+- [Type Categories](#type-categories)
+- [Type Casting](#type-casting)
+- [See Also](#see-also)
 
-* Integer Types
-* Real Types (double, float)
-* Complex number (complex)
-* String Type
-* Structures, Classes and Interfaces
-* Dynamic Array Object
-* Matrices and vectors
-* Typecasting
-* Void Type and NULL Constant
-* User-defined Types
-* Object Pointers
-* References: Modifier & and Keyword this
+## Overview
 
-# Data Types
+Any program operates with data. Data can be of different types depending on their purposes. For example, integer data are used to access to array components. Price data belong to those of double precision with floating point.
 
 Any program operates with data. Data can be of different types depending on their purposes. For example, integer data are used to access to array components. Price data belong to those of double precision with floating point. This is related to the fact that no special data type for price data is provided in MQL5.
 
@@ -59,10 +55,34 @@ The color and datetime types make sense only to facilitate visualization and inp
 
 Only implicit type casting is used in expressions, unless the explicit casting is specified.
 
-See also
+## Type Categories
 
-Typecasting
+### Integer Types
+- char, short, int, long, uchar, ushort, uint, ulong
 
-Reserved Words
+### Logical Types
+- bool
 
-Integer Types
+### String Type
+- string
+
+### Floating-Point Types
+- double, float
+
+### Special Types
+- color (RGB color representation)
+- datetime (date and time)
+- enumerations (enum)
+
+### Complex Types
+- structures
+- classes
+
+## See Also
+
+- [Variables](variables.md) - Variable declarations
+- [Operators](operators.md) - Type casting operations
+- [Object-Oriented Programming](oop.md) - Classes and structures
+- [Arrays](arrays.md) - Array types
+
+**Official Documentation:** [MQL5 Data Types](https://www.mql5.com/en/docs/basis/types)

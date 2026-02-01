@@ -1,7 +1,19 @@
+---
+title: ONNX Models
+source: https://www.mql5.com/en/docs/onnx
+fetched: 2025-02-01
+category: Advanced
+---
+
 # ONNX Models
 
-**URL**: https://www.mql5.com/en/docs/onnx
-**Last Updated**: 2026-02-01
+## Table of Contents
+- [Overview](#overview)
+- [ONNX Overview](#onnx-overview)
+- [Available Functions](#available-functions)
+- [Model Integration Workflow](#model-integration-workflow)
+- [Use Cases](#use-cases)
+- [See Also](#see-also)
 
 ## Overview
 
@@ -55,6 +67,8 @@ ONNX (Open Neural Network Exchange) is an open-source format for machine learnin
 
 ## See Also
 
-- [Online Documentation](https://www.mql5.com/en/docs/onnx)
-- [Matrix and Vector Methods](matrix_and_vector_methods.md)
-- [Strategy Testing](https://www.mql5.com/en/docs/runtime/testing)
+- [Matrix and Vector Methods](matrix_and_vector_methods.md) - Math operations
+- [Python Integration](python_integration.md) - ML workflows
+- [Working with OpenCL](working_with_opencl.md) - GPU computing
+
+**Official Documentation:** [MQL5 ONNX Models](https://www.mql5.com/en/docs/onnx)

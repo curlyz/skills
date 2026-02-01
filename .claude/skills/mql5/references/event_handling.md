@@ -2,6 +2,17 @@
 
 MQL5 programs can handle various events that occur in the terminal. This section describes the event handling functions.
 
+## Table of Contents
+
+- [Event Functions](#event-functions)
+  - [OnTick](#ontick)
+  - [OnTimer](#ontimer)
+  - [OnChartEvent](#onchartevent)
+  - [OnBookEvent](#onbookevent)
+  - [OnTrade](#ontrade)
+  - [OnTradeTransaction](#ontradetransaction)
+- [See Also](#see-also)
+
 ## Event Functions
 
 MQL5 provides predefined event handlers that are called automatically when specific events occur:

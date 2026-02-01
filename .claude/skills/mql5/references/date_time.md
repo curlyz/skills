@@ -2,6 +2,16 @@
 
 This section contains functions for working with date and time.
 
+## Table of Contents
+
+- [TimeCurrent](#timecurrent)
+- [TimeTradeServer](#timetradeserver)
+- [TimeLocal](#timelocal)
+- [TimeGMT](#timegmt)
+- [TimeToString](#timetostring)
+- [StringToTime](#stringtotime)
+- [See Also](#see-also)
+
 ## TimeCurrent
 
 Returns the last known server time (time of the last quote).

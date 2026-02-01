@@ -2,6 +2,37 @@
 
 Custom indicators in MQL5 allow you to create your own technical analysis tools. This section covers the creation and usage of custom indicators.
 
+## Table of Contents
+
+- [Creating Custom Indicators](#creating-custom-indicators)
+  - [Basic Structure](#basic-structure)
+- [Indicator Properties](#indicator-properties)
+  - [Display Settings](#display-settings)
+  - [Plot Styles](#plot-styles)
+  - [Colors](#colors)
+  - [Line Width](#line-width)
+  - [Style](#style)
+- [Indicator Buffers](#indicator-buffers)
+  - [SetIndexBuffer](#setindexbuffer)
+  - [PlotIndexSetInteger](#plotindexsetinteger)
+  - [PlotIndexSetDouble](#plotindexsetdouble)
+  - [PlotIndexSetString](#plotindexsetstring)
+- [Indicator Handles](#indicator-handles)
+  - [iCustom](#icustom)
+  - [IndicatorRelease](#indicatorrelease)
+  - [IndicatorBuffers](#indicatorbuffers)
+  - [CopyBufferValue](#copybuffervalue)
+- [Drawing Styles](#drawing-styles)
+  - [DRAW_LINE](#draw_line)
+  - [DRAW_HISTOGRAM](#draw_histogram)
+  - [DRAW_ARROW](#draw_arrow)
+  - [DRAW_ZIGZAG](#draw_zigzag)
+  - [DRAW_FILLING](#draw_filling)
+  - [DRAW_BARS](#draw_bars)
+  - [DRAW_CANDLES](#draw_candles)
+- [Multi-Symbol Indicators](#multi-symbol-indicators)
+- [Best Practices](#best-practices)
+
 ## Creating Custom Indicators
 
 ### Basic Structure

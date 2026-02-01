@@ -1,4 +1,16 @@
-# Array Functions - MQL5 Reference
+---
+title: Array Functions
+source: https://www.mql5.com/en/docs/arrays
+fetched: 2025-02-01
+category: Language
+---
+
+# Array Functions
+
+## Table of Contents
+- [Overview](#overview)
+- [Array Functions Reference](#array-functions-reference)
+- [See Also](#see-also)
 
 ## Overview
 
@@ -33,3 +45,12 @@ Arrays are allowed to be maximum four-dimensional. Each dimension is indexed fro
 | ArrayToFP8 | Copies an array of type float or double into an array of type uchar with the given format |
 | ArrayFromFP16 | Copies an array of type ushort into an array of float or double type with the given format |
 | ArrayFromFP8 | Copies an array of type uchar into an array of float or double type with the given format |
+
+## See Also
+
+- [Variables](variables.md) - Variable declarations
+- [Data Types](types.md) - Type system
+- [String Functions](strings.md) - String operations
+- [Math Functions](math.md) - Mathematical functions
+
+**Official Documentation:** [MQL5 Array Functions](https://www.mql5.com/en/docs/arrays)

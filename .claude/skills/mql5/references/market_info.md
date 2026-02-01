@@ -1,6 +1,22 @@
+---
+title: Market Information
+source: https://www.mql5.com/en/docs/marketinformation
+fetched: 2025-02-01
+category: Market
+---
+
 # Market Information
 
-**Source:** https://www.mql5.com/en/docs/marketinformation
+## Table of Contents
+- [Overview](#overview)
+- [Symbol Management Functions](#symbol-management-functions)
+- [Symbol Properties](#symbol-properties)
+- [Getting Current Prices](#getting-current-prices)
+- [Margin Rates](#margin-rates)
+- [Trading Sessions](#trading-sessions)
+- [Market Depth (DOM)](#market-depth-dom)
+- [Practical Examples](#practical-examples)
+- [See Also](#see-also)
 
 ## Overview
 
@@ -289,6 +305,9 @@ bool IsTradingAllowed(string symbolName) {
 
 ## See Also
 
-- [MQL5 Reference - Market Info](https://www.mql5.com/en/docs/marketinformation)
-- [Account Information](https://www.mql5.com/en/docs/account)
-- [Trade Functions](https://www.mql5.com/en/docs/trading)
+- [Account Information](account_info.md) - Account data
+- [Trade Functions](trading_functions.md) - Trading operations
+- [Timeseries Access](timeseries_access.md) - Price data access
+- [Technical Indicators](technical_indicators.md) - Built-in indicators
+
+**Official Documentation:** [MQL5 Market Information](https://www.mql5.com/en/docs/marketinformation)

@@ -12,6 +12,15 @@ category: controls
 
 **Fetched:** 2025-02-01
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Base Classes](#base-classes)
+- [Control Classes](#control-classes)
+- [Dialog Classes](#dialog-classes)
+- [Creating Panels](#creating-panels)
+- [See Also](#see-also)
+
 ---
 
 ::::: top-band

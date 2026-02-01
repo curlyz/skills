@@ -12,6 +12,17 @@ category: generic
 
 **Fetched:** 2025-02-01
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Interfaces](#interfaces)
+- [Array Classes](#array-classes)
+- [List Classes](#list-classes)
+- [Dictionary Classes](#dictionary-classes)
+- [Queue Classes](#queue-classes)
+- [Stack Classes](#stack-classes)
+- [See Also](#see-also)
+
 ---
 
 ::::: top-band

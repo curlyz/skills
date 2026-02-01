@@ -1,7 +1,21 @@
+---
+title: Python Integration
+source: https://www.mql5.com/en/docs/python_metatrader5
+fetched: 2025-02-01
+category: Advanced
+---
+
 # Python Integration
 
-**URL**: https://www.mql5.com/en/docs/python_metatrader5
-**Last Updated**: 2026-02-01
+## Table of Contents
+- [Overview](#overview)
+- [MQL5 Overview](#mql5-overview)
+- [Python Overview](#python-overview)
+- [MetaTrader Python Package](#metatrader-python-package)
+- [Example Usage](#example-usage)
+- [Key Features](#key-features)
+- [Installation](#installation)
+- [See Also](#see-also)
 
 ## Overview
 
@@ -92,7 +106,8 @@ pip install MetaTrader5
 
 ## See Also
 
-- [Online Documentation](https://www.mql5.com/en/docs/python_metatrader5)
-- [Timeseries and Indicators Access](series.md)
-- [Market Info](market_information.md)
-- [MetaTrader 5 Python Package Documentation](https://www.mql5.com/en/docs/python_metatrader5)
+- [Timeseries Access](timeseries_access.md) - Price data access
+- [Market Information](market_info.md) - Symbol properties
+- [Technical Indicators](technical_indicators.md) - Built-in indicators
+
+**Official Documentation:** [MQL5 Python Integration](https://www.mql5.com/en/docs/python_metatrader5)

@@ -1,4 +1,26 @@
-# Language Basics - MQL5 Reference
+---
+title: Language Basics
+source: https://www.mql5.com/en/docs/basics
+fetched: 2025-02-01
+category: Language
+---
+
+# Language Basics
+
+## Table of Contents
+- [Overview](#overview)
+- [Syntax Overview](#syntax-overview)
+- [Data Types](#data-types)
+- [Operations and Expressions](#operations-and-expressions)
+- [Operators](#operators)
+- [Functions](#functions)
+- [Variables](#variables)
+- [Preprocessor](#preprocessor)
+- [Object-Oriented Programming](#object-oriented-programming)
+- [Best Practices](#best-practices)
+- [See Also](#see-also)
+
+## Overview
 
 The MetaQuotes Language 5 (MQL5) is an object-oriented high-level programming language intended for writing automated trading strategies, custom technical indicators for the analysis of various financial markets. It allows not only to write a variety of expert systems, designed to operate in real time, but also create their own graphical tools to help you make trade decisions.
 
@@ -332,9 +354,16 @@ void OnDeinit(const int reason) {
 }
 ```
 
-See also:
-- [language_basics.md](language_basics.md) - Detailed language reference
-- [constants_enums.md](constants_enums.md) - Predefined constants
-- [arrays.md](arrays.md) - Array operations
-- [strings.md](strings.md) - String functions
-- [math.md](math.md) - Mathematical functions
+## See Also
+
+- [Language Basics Reference](language_basics.md) - Detailed language reference
+- [Constants and Enumerations](constants_enums.md) - Predefined constants
+- [Array Functions](arrays.md) - Array operations
+- [String Functions](strings.md) - String functions
+- [Mathematical Functions](math.md) - Mathematical functions
+- [Operators](operators.md) - Operator reference
+- [Variables](variables.md) - Variable declarations and scope
+- [Data Types](types.md) - Type system
+- [Object-Oriented Programming](oop.md) - OOP features
+
+**Official Documentation:** [MQL5 Language Basics](https://www.mql5.com/en/docs/basics)

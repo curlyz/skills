@@ -12,6 +12,15 @@ category: expertclasses
 
 **Fetched:** 2025-02-01
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Base Classes](#base-classes)
+- [Strategy Classes](#strategy-classes)
+- [Signal Classes](#signal-classes)
+- [Money Management Classes](#money-management-classes)
+- [See Also](#see-also)
+
 ---
 
 ::::: top-band
