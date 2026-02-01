@@ -1,12 +1,12 @@
 ---
-title: String operations
+title: String Operations
 source: https://www.mql5.com/en/docs/standardlibrary/stringoperations
 fetched: 2025-02-01
 section: standardlibrary
 category: stringoperations
 ---
 
-# String operations
+# String Operations (Standard Library)
 
 **Source:** [https://www.mql5.com/en/docs/standardlibrary/stringoperations](https://www.mql5.com/en/docs/standardlibrary/stringoperations)
 
@@ -14,65 +14,41 @@ category: stringoperations
 
 ---
 
-::::: top-band
-:::: path
-::: shortlinks
-[MQL5 Reference](/en/docs "MQL5 Reference"){.boldenPath}[]{.arrow_right
-style="margin: 0 6px;"}[Standard
-Library](/en/docs/standardlibrary "Standard Library"){.boldenPath}[]{.arrow_right
-style="margin: 0 6px;"}[Strings]{.boldenPath .nowrap} 
-:::
-::::
-:::::
+## Table of Contents
 
-:::::::::::::: {style="overflow: hidden;"}
-:::: {.left-panel .docsTree style="width: 253px;"}
--   [CString](/en/docs/standardlibrary/stringoperations/cstring "CString"){.nowrap}
+- [Overview](#overview)
+- [Classes](#classes)
+- [Location](#location)
+- [Related Topics](#related-topics)
 
-::: directHelp
-:::
-::::
+---
 
-:::::: docsContainer
-:::: {#help}
-# String operations
+## Overview
 
-[This section contains the technical details of the string operations
-classes and descriptions of the corresponding components of the MQL5
-standard library.]{.f_Text}
+This section contains the technical details of the string operations classes and descriptions of the corresponding components of the MQL5 standard library.
 
-[The use of string operations classes will save time in developing
-applications processing textual data.]{.f_Text}
+The use of string operations classes will save time in developing applications processing textual data.
 
-[The MQL5 standard library (in terms of string operations) is located in
-the working directory of the terminal in the Include\\Strings
-folder.]{.f_Text}
+## Classes
 
-::: {style="text-align: justify; text-indent: 0; padding: 0 0 0 0; margin: 8px 17px 7px 17px;"}
-  [Class]{.f_fortable style="font-weight: bold;"}                                           [Description]{.f_fortable style="font-weight: bold;"}
-  ----------------------------------------------------------------------------------------- -------------------------------------------------------
-  [[CString](/en/docs/standardlibrary/stringoperations/cstring){.topiclink}]{.f_fortable}   [Class for string operations]{.f_fortable}
-:::
-::::
+| Class | Description |
+|-------|-------------|
+| [CString](https://www.mql5.com/en/docs/standardlibrary/stringoperations/cstring) | Class for string operations |
 
-::: {style="height: 1px; overflow: hidden; clear: both;"}
-:::
-::::::
+## Location
 
-::::: docsNav
-::: {style="float: left;"}
-[]{.arrow_left
-style="margin-right: 4px;"}[ReadString](/en/docs/standardlibrary/fileoperations/cfiletxt/cfiletxtreadstring "ReadString"){.nowrap}
-:::
+The MQL5 standard library (in terms of string operations) is located in the working directory of the terminal in the `Include\Strings` folder.
 
-::: {style="float: right; margin-right: 4px;"}
-[CString](/en/docs/standardlibrary/stringoperations/cstring "CString"){.nowrap}[]{.arrow_right
-style="margin-left: 4px;"}
-:::
-:::::
+---
 
-:::: {.docsNav .docsNav__sub}
-::: {#wdausxxqrpvhekbwjrjlhqjghyhesrqqau .rgb5378kzoesc9r9p .rgb5378kzoesc9r9p_docs .g4u1knw3w}
-:::
-::::
-::::::::::::::
+## Related Topics
+
+- [Standard Library Overview](standard_library.md)
+- [String Functions](strings.md) - Built-in string functions
+- [File Operations](files.md) - File handling classes
+- [Arrays](arrays.md) - Array operations
+- [Conversion Functions](conversion_functions.md) - Type conversion
+
+---
+
+**Previous:** [File Operations - ReadString](https://www.mql5.com/en/docs/standardlibrary/fileoperations/cfiletxt/cfiletxtreadstring) | **Next:** [CString Class](https://www.mql5.com/en/docs/standardlibrary/stringoperations/cstring)

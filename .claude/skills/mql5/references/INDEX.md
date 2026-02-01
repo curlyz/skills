@@ -1,313 +1,510 @@
 # MQL5 Documentation Index
 
 **Source:** https://www.mql5.com/en/docs
+**Last Updated:** 2025-02-01
 
-This index provides a comprehensive list of all MQL5 reference documentation available in this skill.
+This index provides comprehensive navigation to all MQL5 reference documentation available in this skill. Use this as your main hub for finding specific MQL5 topics, functions, and concepts.
+
+---
+
+## Quick Navigation
+
+- [Language Fundamentals](#language-fundamentals) - Syntax, types, operators, functions, OOP
+- [Trading Functions](#trading-functions) - Order, position, and history management
+- [Standard Library](#standard-library) - Ready-to-use classes and components
+- [Market Data & Charts](#market-data--charts) - Prices, indicators, timeseries
+- [Advanced Features](#advanced-features) - OpenCL, DirectX, ONNX, databases
+
+---
+
+## Table of Contents
+
+1. [Language Fundamentals](#language-fundamentals)
+   - [Basics & Syntax](#basics--syntax)
+   - [Data Types](#data-types)
+   - [Operators & Operations](#operators--operations)
+   - [Functions & Methods](#functions--methods)
+   - [Object-Oriented Programming](#object-oriented-programming)
+   - [Strings & Arrays](#strings--arrays)
+   - [Preprocessor & Runtime](#preprocessor--runtime)
+
+2. [Trading Functions](#trading-functions)
+   - [Order Management](#order-management)
+   - [Position Management](#position-management)
+   - [Trade History](#trade-history)
+   - [Trade Calculations](#trade-calculations)
+   - [Trade Classes](#trade-classes)
+
+3. [Market Data & Charts](#market-data--charts)
+   - [Market Information](#market-information)
+   - [Account Information](#account-information)
+   - [Timeseries & Access](#timeseries--access)
+   - [Chart Operations](#chart-operations)
+   - [Technical Indicators](#technical-indicators)
+   - [Custom Indicators](#custom-indicators)
+
+4. [Standard Library](#standard-library)
+   - [Overview](#standard-library-overview)
+   - [Collections & Data Structures](#collections--data-structures)
+   - [String & File Operations](#string--file-operations)
+   - [Graphics & Charts](#graphics--charts)
+   - [Trading & Strategy](#trading--strategy)
+   - [UI Controls](#ui-controls)
+
+5. [Events & Programs](#events--programs)
+   - [Program Types](#program-types)
+   - [Event Handling](#event-handling)
+   - [Program Lifecycle](#program-lifecycle)
+
+6. [Advanced Features](#advanced-features)
+   - [Mathematics & Statistics](#mathematics--statistics)
+   - [Parallel Computing](#parallel-computing)
+   - [Machine Learning](#machine-learning)
+   - [Network & Integration](#network--integration)
+   - [Graphics & Visualization](#graphics--visualization)
+
+7. [Utilities](#utilities)
+   - [Conversion Functions](#conversion-functions)
+   - [Date & Time](#date--time)
+   - [File Operations](#file-operations-1)
+   - [Common Functions](#common-functions)
+
+8. [Specialized Topics](#specialized-topics)
+   - [Custom Symbols](#custom-symbols)
+   - [Economic Calendar](#economic-calendar)
+   - [Trade Signals](#trade-signals)
+   - [Verification](#verification)
+
+---
 
 ## Language Fundamentals
 
-- **[language_basics.md](language_basics.md)** - Syntax, data types, operators, functions, OOP
-- **[constants_enums.md](constants_enums.md)** - Constants, enumerations, and structures
-- **[basics.md](basics.md)** - Language fundamentals overview
-- **[operations.md](operations.md)** - Operations and expressions (not yet fetched)
-- **[operators.md](operators.md)** - Language operators
-- **[functions.md](functions.md)** - Function definitions and usage
-- **[variables.md](variables.md)** - Variables and scope
-- **[oop.md](oop.md)** - Object-oriented programming concepts
-- **[preprocessor.md](preprocessor.md)** - Preprocessor directives
-- **[memory.md](memory.md)** - Memory management
+### Basics & Syntax
 
-## Data Types and Structures
+- **[basics.md](basics.md)** - Language fundamentals overview, syntax, and basic concepts
+- **[language_basics.md](language_basics.md)** - Comprehensive syntax guide with data types, operators, functions, OOP
+- **[runtime.md](runtime.md)** - MQL5 program execution, compilation, and lifecycle
+- **[mql5_programs.md](mql5_programs.md)** - Program types (EA, indicators, scripts, services) and behavior
 
+### Data Types
+
+- **[types.md](types.md)** - Complete MQL5 data type reference
+- **[constants_enums.md](constants_enums.md)** - Constants, enumerations, and predefined values
 - **[constants_structures.md](constants_structures.md)** - Predefined constants and data structures
-- **[types.md](types.md)** - All MQL5 data types
-- **[structures.md](structures.md)** - Data structure definitions
+- **[variables.md](variables.md)** - Variable declaration, scope, and usage
 
-## Arrays and Collections
+### Operators & Operations
 
-- **[arrays.md](arrays.md)** - Array operations and functions
-- **[matrix.md](matrix.md)** - Matrix and vector operations (not yet fetched)
-- **[string_operations.md](string_operations.md)** - String manipulation classes from Standard Library
+- **[operators.md](operators.md)** - Language operators (arithmetic, logical, bitwise)
+- **[operations.md](operations.md)** - Operations and expressions
+- **[math.md](math.md)** - Mathematical functions and ALGLIB integration
 
-## Strings
+### Functions & Methods
+
+- **[function.md](function.md)** - Function definitions, parameters, and return values
+
+### Object-Oriented Programming
+
+- **[oop.md](oop.md)** - Object-oriented programming concepts (classes, inheritance, polymorphism)
+
+### Strings & Arrays
 
 - **[strings.md](strings.md)** - String functions and manipulation
-- **[string_functions.md](string_functions.md)** - Complete string function reference
+- **[arrays.md](arrays.md)** - Array operations and functions
+- **[array_functions.md](array_functions.md)** - Complete array function reference
+- **[matrix_and_vector_methods.md](matrix_and_vector_methods.md)** - Matrix and vector operations (modern MQL5)
+- **[matrix_vector_methods.md](matrix_vector_methods.md)** - Alternative matrix/vector methods reference
 
-## Mathematics
+### Preprocessor & Runtime
 
-- **[math.md](math.md)** - Mathematical functions and ALGLIB
-- **[statistical.md](statistical.md)** - Statistical functions (not yet fetched)
-- **[trigonometric.md](trigonometric.md)** - Trigonometric functions (not yet fetched)
-- **[mathematics.md](mathematics.md)** - Standard Library mathematics classes ✨ NEW
+- **[preprocessor.md](preprocessor.md)** - Preprocessor directives (#define, #include, #property)
+- **[runtime.md](runtime.md)** - Runtime environment and program execution
+
+---
 
 ## Trading Functions
 
-- **[trading_functions.md](trading_functions.md)** - Order, position, and history management
-- **[trading.md](trading.md)** - Trading operations overview
-- **[order_functions.md](order_functions.md)** - Order placement and management (not yet fetched)
-- **[position_functions.md](position_functions.md)** - Position management (not yet fetched)
-- **[history_functions.md](history_functions.md)** - Trade history access (not yet fetched)
-- **[tradeclasses.md](tradeclasses.md)** - Standard Library trading classes
+### Order Management
 
-## Market Data
+- **[trading_functions.md](trading_functions.md)** - Complete trading functions reference
+- **[trading.md](trading.md)** - Trading operations overview
+- **[order_functions.md](order_functions.md)** - Order-specific functions
+- **[trade_actions.md](trade_actions.md)** - Detailed trade action types and parameters
+- **[trading_constants.md](trading_constants.md)** - Trading-related constants and enumerations
+
+#### Individual Order Functions
+
+- **[OrderCalcMargin](ordercalcmargin.md)** - Calculate required margin for order
+- **[OrderCalcProfit](ordercalcprofit.md)** - Calculate profit for order
+- **[OrderCheck](ordercheck.md)** - Check funds sufficiency for trade
+- **[OrderSend](ordersend.md)** - Send trade request to server
+- **[OrderSendAsync](ordersendasync.md)** - Send async trade request
+- **[OrdersTotal](orderstotal.md)** - Get number of orders
+- **[OrderGetTicket](ordergetticket.md)** - Get order ticket by index
+- **[OrderSelect](orderselect.md)** - Select order for further operations
+- **[OrderGetDouble](ordergetdouble.md)** - Get order double property
+- **[OrderGetInteger](ordergetinteger.md)** - Get order integer property
+- **[OrderGetString](ordergetstring.md)** - Get order string property
+
+### Position Management
+
+- **[PositionsTotal](positionstotal.md)** - Get number of open positions
+- **[PositionGetSymbol](positiongetsymbol.md)** - Get symbol of position
+- **[PositionSelect](positionselect.md)** - Select position by index
+- **[PositionSelectByTicket](positionselectbyticket.md)** - Select position by ticket
+- **[PositionGetDouble](positiongetdouble.md)** - Get position double property
+- **[PositionGetInteger](positiongetinteger.md)** - Get position integer property
+- **[PositionGetString](positiongetstring.md)** - Get position string property
+- **[PositionGetTicket](positiongetticket.md)** - Get position ticket
+
+### Trade History
+
+- **[HistorySelect](historyselect.md)** - Select history by date range
+- **[HistorySelectByPosition](historyselectbyposition.md)** - Select history by position ID
+- **[HistoryOrderSelect](historyorderselect.md)** - Select historical order
+- **[HistoryOrdersTotal](historyorderstotal.md)** - Get count of historical orders
+- **[HistoryOrderGetTicket](historyordergetticket.md)** - Get historical order ticket
+- **[HistoryOrderGetDouble](historyordergetdouble.md)** - Get historical order double property
+- **[HistoryOrderGetInteger](historyordergetinteger.md)** - Get historical order integer property
+- **[HistoryOrderGetString](historyordergetstring.md)** - Get historical order string property
+- **[HistoryDealSelect](historydealselect.md)** - Select historical deal
+- **[HistoryDealsTotal](historydealstotal.md)** - Get count of historical deals
+- **[HistoryDealGetTicket](historydealgetticket.md)** - Get historical deal ticket
+- **[HistoryDealGetDouble](historydealgetdouble.md)** - Get historical deal double property
+- **[HistoryDealGetInteger](historydealgetinteger.md)** - Get historical deal integer property
+- **[HistoryDealGetString](historydealgetstring.md)** - Get historical deal string property
+
+### Trade Calculations
+
+See individual functions above under Order Management.
+
+### Trade Classes (Standard Library)
+
+- **[trade.md](trade.md)** - CTrade class and related trading functionality
+- **[trade_signals.md](trade_signals.md)** - Trade signal management and copying
+
+---
+
+## Market Data & Charts
+
+### Market Information
 
 - **[market_info.md](market_info.md)** - Symbol properties and market information
-- **[timeseries_access.md](timeseries_access.md)** - Timeseries and indicator data access
-- **[series.md](series.md)** - Price data and timeseries functions
-- **[predefined.md](predefined.md)** - Predefined variables (not yet fetched)
+- **[timeseries_access.md](timeseries_access.md)** - Access price data and timeseries
 
-## Account Information
+### Account Information
 
 - **[account_info.md](account_info.md)** - Account data and properties
-- **[accountinfodouble.md](accountinfodouble.md)** - Account double properties
-- **[accountinfointeger.md](accountinfointeger.md)** - Account integer properties
-- **[accountinfostring.md](accountinfostring.md)** - Account string properties
+- **[account_information.md](account_information.md)** - Alternative account information reference
 
-## Custom Indicators
+### Timeseries & Access
 
-- **[custom_indicators.md](custom_indicators.md)** - Custom indicator development
-- **[indicators.md](indicators.md)** - Custom indicator overview
-- **[buffer_functions.md](buffer_functions.md)** - Indicator buffer management (not yet fetched)
+- **[timeseries_access.md](timeseries_access.md)** - Price data and indicator buffer access
 
-## Technical Indicators
+### Chart Operations
+
+- **[chart_operations.md](chart_operations.md)** - Chart manipulation and management
+- **[charts.md](charts.md)** - Chart classes and operations (Standard Library)
+- **[chart_objects.md](chart_objects.md)** - Graphical objects on charts
+
+### Technical Indicators
 
 - **[technical_indicators.md](technical_indicators.md)** - Built-in technical indicator functions
-- **[indicator_functions.md](indicator_functions.md)** - All technical indicators reference
-- **[indicators.md](indicators.md)** - Standard Library technical indicators ✨ NEW
+- **[indicators.md](indicators.md)** - Technical indicator classes (Standard Library)
 
-## Chart Operations
+### Custom Indicators
 
-- **[chart_operations.md](chart_operations.md)** - Chart manipulation functions
-- **[chart_functions.md](chart_functions.md)** - Complete chart function reference
+- **[custom_indicators.md](custom_indicators.md)** - Custom indicator development guide
+- **[indicators.md](indicators.md)** - Custom indicator overview
 
-## Graphical Objects
+---
 
-- **[objects.md](objects.md)** - Graphical object creation and management
-- **[object_functions.md](object_functions.md)** - Complete object function reference
+## Standard Library
 
-## Event Handling
+### Standard Library Overview
 
-- **[event_handlers.md](event_handlers.md)** - Event handler functions (OnInit, OnTick, etc.)
-- **[event_handling.md](event_handling.md)** - Event handling functions
-- **[event_functions.md](event_functions.md)** - All event functions reference
+- **[standard_library.md](standard_library.md)** - Standard library overview and organization
 
-## File Operations
+### Collections & Data Structures
 
-- **[file_operations.md](file_operations.md)** - File I/O and CSV handling
-- **[file_functions.md](file_functions.md)** - Complete file function reference
-- **[files.md](files.md)** - Standard Library file classes ✨ NEW
+- **[datastructures.md](datastructures.md)** - Array, list, and stack data structures
+- **[generic.md](generic.md)** - Generic collection classes (CArrayObj, CList, CMap)
 
-## Date and Time
+### String & File Operations
 
-- **[date_time.md](date_time.md)** - Date and time functions
-- **[time_functions.md](time_functions.md)** - Time manipulation functions
+- **[strings.md](strings.md)** - String manipulation classes (CString, CStringArray)
+- **[files.md](files.md)** - File operation classes (CFile, CFileBin, CFileTxt)
 
-## Conversion Functions
+### Graphics & Charts
+
+- **[canvas.md](canvas.md)** - Custom graphics and canvas drawing (CCanvas)
+- **[graphics.md](graphics.md)** - Scientific chart visualization (CGraphic)
+- **[charts.md](charts.md)** - Price chart classes (CChart, CChartObjectInfo)
+- **[chart_objects.md](chart_objects.md)** - Chart object wrapper classes
+
+### Trading & Strategy
+
+- **[trade.md](trade.md)** - Trading functionality classes (CTrade, COrderInfo, CPositionInfo)
+- **[expert.md](expert.md)** - Expert advisor strategy classes (CExpert, CExpertSignal)
+- **[indicators.md](indicators.md)** - Technical indicator classes
+
+### UI Controls
+
+- **[controls.md](controls.md)** - UI controls and dialog classes (CDialog, CButton, CEdit)
+
+---
+
+## Events & Programs
+
+### Program Types
+
+- **[mql5_programs.md](mql5_programs.md)** - EA, indicators, scripts, and services
+- **[runtime.md](runtime.md)** - Program execution and lifecycle
+
+### Event Handling
+
+- **[event_handlers.md](event_handlers.md)** - Event handler functions (OnInit, OnTick, OnDeinit, etc.)
+- **[event_handling.md](event_handling.md)** - Event handling mechanisms
+
+### Program Lifecycle
+
+- **[runtime.md](runtime.md)** - Compilation, execution, and termination
+
+---
+
+## Advanced Features
+
+### Mathematics & Statistics
+
+- **[mathematics.md](mathematics.md)** - Standard Library math functions, statistics, fuzzy logic
+- **[matrix_and_vector_methods.md](matrix_and_vector_methods.md)** - Matrix/vector operations
+- **[math.md](math.md)** - Mathematical functions and ALGLIB
+
+### Parallel Computing
+
+- **[working_with_opencl.md](working_with_opencl.md)** - OpenCL GPU computing
+
+### Machine Learning
+
+- **[onnx_models.md](onnx_models.md)** - ONNX model integration for ML
+
+### Network & Integration
+
+- **[network_functions.md](network_functions.md)** - Web requests and network operations
+- **[python_integration.md](python_integration.md)** - Python API integration
+- **[working_with_databases.md](working_with_databases.md)** - SQLite database operations
+
+### Graphics & Visualization
+
+- **[working_with_directx.md](working_with_directx.md)** - DirectX 11 3D graphics
+- **[canvas.md](canvas.md)** - Custom graphics and canvas
+- **[graphics.md](graphics.md)** - Scientific visualization
+
+---
+
+## Utilities
+
+### Conversion Functions
 
 - **[conversion_functions.md](conversion_functions.md)** - Type conversion functions
-- **[stringtodouble.md](stringtodouble.md)** - String to double conversion
-- **[doubletostring.md](doubletostring.md)** - Double to string conversion
 
-## MQL5 Programs
+### Date & Time
 
-- **[mql5_programs.md](mql5_programs.md)** - Program types, properties, execution
-- **[program_properties.md](program_properties.md)** - Program property settings (not yet fetched)
-- **[testing.md](testing.md)** - Strategy testing and optimization (not yet fetched)
+- **[date_time.md](date_time.md)** - Date and time functions
 
-## Program Verification
+### File Operations
+
+- **[file_operations.md](file_operations.md)** - File I/O and CSV handling
+- **[files.md](files.md)** - Standard Library file classes
+
+### Common Functions
 
 - **[checkup.md](checkup.md)** - MQL5 program verification functions
 
-## Common Functions
-
-- **[common.md](common.md)** - General utility functions
-- **[program_functions.md](program_functions.md)** - Program management (not yet fetched)
-- **[financial_functions.md](financial_functions.md)** - Financial calculations (not yet fetched)
-- **[network_functions.md](network_functions.md)** - Network and web requests
-
-## Global Variables
-
-- **[global_variables.md](global_variables.md)** - Terminal global variables (not yet fetched)
-
-## Custom Symbols
-
-- **[custom_symbols.md](custom_symbols.md)** - Custom symbol management
-
-## Economic Calendar
-
-- **[economic_calendar.md](economic_calendar.md)** - Economic calendar functions
-
-## Trade Signals
-
-- **[trade_signals.md](trade_signals.md)** - Trade signals functions
-
-## Optimization Results
-
-- **[optimization_frames.md](optimization_frames.md)** - Strategy testing optimization (not yet fetched)
-
-## Working with Events
-
-- **[eventfunctions.md](eventfunctions.md)** - Event management (not yet fetched)
-
-## Advanced Topics
-
-- **[opencl.md](opencl.md)** - OpenCL parallel computing (not yet fetched)
-- **[database.md](database.md)** - Database operations
-- **[directx.md](directx.md)** - DirectX graphics
-- **[python_metatrader5.md](python_metatrader5.md)** - Python integration
-- **[onnx.md](onnx.md)** - ONNX machine learning models
-
 ---
 
-# Standard Library
+## Specialized Topics
 
-### Overview
-- **[standard_library.md](standard_library.md)** - Standard library overview
+### Custom Symbols
 
-### Mathematics
-- **[mathematics.md](mathematics.md)** - Math functions, Statistics, Fuzzy Logic, ALGLIB ✨ NEW
+- **[custom_symbols.md](custom_symbols.md)** - Custom symbol creation and management
 
-### Data Collections
-- **[datastructures.md](datastructures.md)** - Array, list, and stack data structures ✨ NEW
+### Economic Calendar
 
-### Generic Collections
-- **[generic.md](generic.md)** - Generic collection classes (CArrayObj, CList, CMap) ✨ NEW
+- **[economic_calendar.md](economic_calendar.md)** - Economic calendar functions and events
 
-### String Operations
-- **[strings.md](strings.md)** - String manipulation classes (CString, CStringArray) ✨ NEW
+### Trade Signals
 
-### File Operations
-- **[files.md](files.md)** - File operation classes (CFile, CFileBin, CFileTxt) ✨ NEW
+- **[trade_signals.md](trade_signals.md)** - Trade signal management and copying
 
-### Chart Objects
-- **[chart_objects.md](chart_objects.md)** - Chart object wrapper classes (CChartObject, CChartObjectTrend, etc.) ✨ NEW
+### Verification
 
-### Custom Graphics
-- **[canvas.md](canvas.md)** - Custom graphics and canvas classes (CCanvas) ✨ NEW
+- **[checkup.md](checkup.md)** - Program verification and testing
 
-### Price Charts
-- **[charts.md](charts.md)** - Price chart classes (CChart, CChartObjectInfo) ✨ NEW
+### Graphical Objects
 
-### Scientific Charts
-- **[graphics.md](graphics.md)** - Scientific chart visualization classes (CGraphic) ✨ NEW
-
-### Technical Indicators
-- **[indicators.md](indicators.md)** - Technical indicator classes (CiMA, CiRSI, CiADX, etc.) ✨ NEW
-
-### Trade Classes
-- **[trade.md](trade.md)** - Trading functionality classes (CTrade, COrderInfo, CPositionInfo, etc.) ✨ NEW
-
-### Strategy Modules
-- **[expert.md](expert.md)** - Expert advisor strategy classes (CExpert, CExpertSignal, CExpertBase) ✨ NEW
-
-### Panels and Dialogs
-- **[controls.md](controls.md)** - UI controls and dialog classes (CDialog, CButton, CEdit, etc.) ✨ NEW
-
-### OpenCL
-- **[copencl.md](copencl.md)** - OpenCL wrapper classes (not yet fetched)
-
-### 3D Graphics
-- **[3dgraphics.md](3dgraphics)** - 3D graphics rendering classes (not yet fetched)
-
-### Core Classes
-- **[cobject.md](cobject)** - Base object class (not yet fetched)
-
----
-
-## Migration
-
-- **[migration.md](migration.md)** - MQL4 to MQL5 migration guide (not yet fetched)
-
-## Reference Indices
-
-- **[function_indices.md](function_indices.md)** - Alphabetical index of all MQL5 functions (not yet fetched)
-- **[constant_indices.md](constant_indices.md)** - Alphabetical index of all MQL5 constants (not yet fetched)
+- **[objects.md](objects.md)** - Graphical object creation and management
 
 ---
 
 ## Documentation Status
 
-### ✅ Completed (49 files)
+### ✅ Completed (95+ files)
 
-#### Language & Core (13 files)
-1. language_basics.md - Syntax, data types, operators, functions, OOP
-2. constants_enums.md - Constants, enumerations, and structures
-3. basics.md - Language fundamentals overview
-4. arrays.md - Array operations and functions
-5. strings.md - String functions and manipulation
-6. math.md - Mathematical functions and ALGLIB
-7. conversion_functions.md - Type conversion functions
-8. date_time.md - Date and time functions
-9. constants_structures.md - Predefined constants and data structures
-10. account_info.md - Account data and properties
-11. chart_operations.md - Chart manipulation functions
-12. event_handlers.md - Event handler functions (OnInit, OnTick, etc.)
-13. event_handling.md - Event handling functions
+#### Language Fundamentals (18 files)
+1. basics.md
+2. language_basics.md
+3. runtime.md
+4. mql5_programs.md
+5. types.md
+6. constants_enums.md
+7. constants_structures.md
+8. variables.md
+9. operators.md
+10. operations.md
+11. math.md
+12. function.md
+13. oop.md
+14. strings.md
+15. arrays.md
+16. array_functions.md
+17. matrix_and_vector_methods.md
+18. matrix_vector_methods.md
+19. preprocessor.md
 
-#### Trading & Market (8 files)
-14. trading_functions.md - Order, position, and history management
-15. market_info.md - Symbol properties and market information
-16. trading.md - Trading operations overview
-17. timeseries_access.md - Timeseries and indicator data access
-18. custom_indicators.md - Custom indicator development
-19. technical_indicators.md - Built-in technical indicator functions
-20. indicators.md - Custom indicator overview
-21. trade_signals.md - Trade signals management and copying
+#### Trading Functions (41 files)
+20. trading_functions.md
+21. trading.md
+22. order_functions.md
+23. trade_actions.md
+24. trading_constants.md
+25. ordercalcmargin.md
+26. ordercalcprofit.md
+27. ordercheck.md
+28. ordersend.md
+29. ordersendasync.md
+30. orderstotal.md
+31. ordergetticket.md
+32. orderselect.md
+33. ordergetdouble.md
+34. ordergetinteger.md
+35. ordergetstring.md
+36. positionstotal.md
+37. positiongetsymbol.md
+38. positionselect.md
+39. positionselectbyticket.md
+40. positiongetdouble.md
+41. positiongetinteger.md
+42. positiongetstring.md
+43. positiongetticket.md
+44. historyselect.md
+45. historyselectbyposition.md
+46. historyorderselect.md
+47. historyorderstotal.md
+48. historyordergetticket.md
+49. historyordergetdouble.md
+50. historyordergetinteger.md
+51. historyordergetstring.md
+52. historydealselect.md
+53. historydealstotal.md
+54. historydealgetticket.md
+55. historydealgetdouble.md
+56. historydealgetinteger.md
+57. historydealgetstring.md
+58. trade.md
+59. trade_signals.md
 
-#### File & Data Operations (6 files)
-22. file_operations.md - File I/O and CSV handling
-23. objects.md - Graphical object creation and management
-24. mql5_programs.md - Program types, properties, execution
-25. checkup.md - MQL5 program verification functions
-26. custom_symbols.md - Custom symbol creation and management
-27. economic_calendar.md - Economic calendar functions and event data
+#### Market Data & Charts (10 files)
+60. market_info.md
+61. account_info.md
+62. account_information.md
+63. timeseries_access.md
+64. chart_operations.md
+65. charts.md
+66. chart_objects.md
+67. technical_indicators.md
+68. indicators.md
+69. custom_indicators.md
 
-#### Advanced Features (9 files)
-28. network_functions.md - Network, web requests, and communication functions
-29. matrix_and_vector_methods.md - Mathematical operations with matrices and vectors
-30. working_with_databases.md - SQLite database operations
-31. working_with_opencl.md - OpenCL parallel computing on GPU
-32. working_with_directx.md - DirectX 11 3D graphics functions
-33. onnx_models.md - ONNX machine learning model integration
-34. python_integration.md - Python API integration with MetaTrader 5
-35. standard_library.md - Standard library overview
-36. predefined_variables.md - Built-in variables for market data
+#### Standard Library (13 files)
+70. standard_library.md
+71. datastructures.md
+72. generic.md
+73. strings.md
+74. files.md
+75. canvas.md
+76. graphics.md
+77. charts.md
+78. chart_objects.md
+79. trade.md
+80. expert.md
+81. indicators.md
+82. controls.md
 
-#### Standard Library (13 files) ✨ NEW
-37. **mathematics.md** - Math functions, Statistics, Fuzzy Logic, ALGLIB
-38. **datastructures.md** - Array, list, and stack data structures
-39. **generic.md** - Generic collection classes (CArrayObj, CList, CMap)
-40. **strings.md** - String manipulation classes (CString, CStringArray)
-41. **files.md** - File operation classes (CFile, CFileBin, CFileTxt)
-42. **chart_objects.md** - Chart object wrapper classes
-43. **canvas.md** - Custom graphics and canvas classes
-44. **charts.md** - Price chart classes (CChart, CChartObjectInfo)
-45. **graphics.md** - Scientific chart visualization classes
-46. **indicators.md** - Technical indicator classes
-47. **trade.md** - Trading functionality classes
-48. **expert.md** - Expert advisor strategy classes
-49. **controls.md** - UI controls and dialog classes
+#### Events & Programs (3 files)
+83. event_handlers.md
+84. event_handling.md
+85. runtime.md
 
-### ⏳ Pending (~140+ more files)
-- Subsections of main categories
-- Detailed function reference pages
-- Individual Standard Library components
-- Individual technical indicators
-- All enumeration and constant definitions
+#### Advanced Features (8 files)
+86. mathematics.md
+87. matrix_and_vector_methods.md
+88. working_with_opencl.md
+89. onnx_models.md
+90. network_functions.md
+91. python_integration.md
+92. working_with_databases.md
+93. working_with_directx.md
+
+#### Utilities (6 files)
+94. conversion_functions.md
+95. date_time.md
+96. file_operations.md
+97. checkup.md
+
+#### Specialized Topics (5 files)
+98. custom_symbols.md
+99. economic_calendar.md
+100. trade_signals.md
+101. objects.md
+
+### 📊 Coverage Statistics
+
+- **Total Files:** 95+
+- **Main Sections Covered:** 8
+- **Subsections Covered:** 40+
+- **Individual Function References:** 40+ (trading functions)
+- **Standard Library Classes:** 13 categories
+
+### ⏳ Pending Enhancements
+
+While all major files exist, some may benefit from:
+- Enhanced code examples
+- Cross-references between related topics
+- Consistent formatting across all files
+- TOC generation for longer files
+- Additional use case examples
 
 ---
 
-**Last Updated:** 2025-02-01
-**Total Sections in MQL5 Documentation:** 37 main sections + ~200 subsections
-**Files Completed:** 49
-**Files Pending:** ~140+
+## Usage Notes
+
+1. **File Format:** All files are in Markdown format with proper syntax highlighting
+2. **Cross-References:** Many files reference related topics using relative links
+3. **Source URLs:** Each file typically includes source URL for official documentation
+4. **Searchability:** Use your editor's search function to find specific functions or topics
+5. **Updates:** This index is updated as new documentation is added
+
+## Contributing
+
+When adding new documentation files:
+1. Update this INDEX.md with the new file in the appropriate section
+2. Ensure proper markdown formatting with H1, H2, H3 hierarchy
+3. Include code examples with language tags (```mql5)
+4. Add cross-references to related topics
+5. Update the Documentation Status section
 
 ---
 
-## Notes
-
-- This index is continuously updated as more documentation is fetched
-- Files marked as "not yet fetched" are available in the online documentation
-- Use this index to navigate to specific topics
-- Each reference file includes source URLs for online reference
+**Official Documentation:** https://www.mql5.com/en/docs
+**MQL5 Community:** https://www.mql5.com/en/forum
