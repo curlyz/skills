@@ -1,0 +1,1 @@
+gather docs from https://www.mql5.com/en/docs and merge to .claude/skills/mql5/references, use 10 agents to help improve quality of each md file you gathered, having proper table of content for all reference and check if any problem in gathering those missing docs and improve existing docs for mql5
