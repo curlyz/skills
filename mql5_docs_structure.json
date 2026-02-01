@@ -1,0 +1,638 @@
+{
+  "documentation": {
+    "title": "MQL5 Reference Documentation",
+    "base_url": "https://www.mql5.com/en/docs",
+    "last_updated": "2025-02-01",
+    "language": "en",
+    "sections": [
+      {
+        "name": "Language Basics",
+        "url": "https://www.mql5.com/en/docs/basis",
+        "path": "basis",
+        "description": "Syntax, data types, operators, control structures, functions, classes, and preprocessor directives",
+        "subsections": [
+          {"name": "Comments", "url": "https://www.mql5.com/en/docs/basis/comments"},
+          {"name": "Data Types", "url": "https://www.mql5.com/en/docs/basis/types"},
+          {"name": "Operations and Expressions", "url": "https://www.mql5.com/en/docs/basis/operations"},
+          {"name": "Operators", "url": "https://www.mql5.com/en/docs/basis/operators"},
+          {"name": "Variables", "url": "https://www.mql5.com/en/docs/basis/variables"},
+          {"name": "Functions", "url": "https://www.mql5.com/en/docs/basis/function"},
+          {"name": "Classes and Structures", "url": "https://www.mql5.com/en/docs/basis/classes"},
+          {"name": "Classes", "url": "https://www.mql5.com/en/docs/basis/class"},
+          {"name": "Object-Oriented Programming", "url": "https://www.mql5.com/en/docs/basis/oop"},
+          {"name": "Preprocessor", "url": "https://www.mql5.com/en/docs/basis/preprosessor"},
+          {"name": "Program Structure", "url": "https://www.mql5.com/en/docs/basis/program"},
+          {"name": "Memory Management", "url": "https://www.mql5.com/en/docs/basis/memory"}
+        ]
+      },
+      {
+        "name": "Constants, Enumerations and Structures",
+        "url": "https://www.mql5.com/en/docs/constants",
+        "path": "constants",
+        "description": "Built-in constants, enumerations, and data structures",
+        "subsections": [
+          {"name": "Constants", "url": "https://www.mql5.com/en/docs/constants/constants"},
+          {"name": "Chart Constants", "url": "https://www.mql5.com/en/docs/constants/chartconstants"},
+          {"name": "Indicator Constants", "url": "https://www.mql5.com/en/docs/constants/indicatorconstants"},
+          {"name": "Object Constants", "url": "https://www.mql5.com/en/docs/constants/objectconstants"},
+          {"name": "Trade Constants", "url": "https://www.mql5.com/en/docs/constants/tradingconstants"},
+          {"name": "Account Information Constants", "url": "https://www.mql5.com/en/docs/constants/accountinfo"},
+          {"name": "Named Constants", "url": "https://www.mql5.com/en/docs/constants/namedconstants"},
+          {"name": "Environment State Constants", "url": "https://www.mql5.com/en/docs/constants/environment_state"},
+          {"name": "MQL5 Info Constants", "url": "https://www.mql5.com/en/docs/constants/mql5info"},
+          {"name": "Error Codes", "url": "https://www.mql5.com/en/docs/constants/errorcodes"},
+          {"name": "Unmanaged Memory Pointer Constants", "url": "https://www.mql5.com/en/docs/constants/unmanaged"},
+          {"name": "Trade Signals Constants", "url": "https://www.mql5.com/en/docs/constants/signalconstants"},
+          {"name": "Structures", "url": "https://www.mql5.com/en/docs/constants/structures"}
+        ]
+      },
+      {
+        "name": "MQL5 programs",
+        "url": "https://www.mql5.com/en/docs/runtime",
+        "path": "runtime",
+        "description": "Program types, properties, initialization, and execution",
+        "subsections": [
+          {"name": "Program Properties", "url": "https://www.mql5.com/en/docs/runtime/properties"},
+          {"name": "Input Parameters", "url": "https://www.mql5.com/en/docs/runtime/inputs"},
+          {"name": "Program Execution", "url": "https://www.mql5.com/en/docs/runtime/execution"},
+          {"name": "Resources", "url": "https://www.mql5.com/en/docs/runtime/resources"},
+          {"name": "Testing", "url": "https://www.mql5.com/en/docs/runtime/testing"}
+        ]
+      },
+      {
+        "name": "Predefined Variables",
+        "url": "https://www.mql5.com/en/docs/predefined",
+        "path": "predefined",
+        "description": "Built-in variables for market data and program information"
+      },
+      {
+        "name": "Common Functions",
+        "url": "https://www.mql5.com/en/docs/common",
+        "path": "common",
+        "description": "General utility functions",
+        "subsections": [
+          {"name": "Program Functions", "url": "https://www.mql5.com/en/docs/common/program"},
+          {"name": "String Functions", "url": "https://www.mql5.com/en/docs/common/string"},
+          {"name": "Financial Functions", "url": "https://www.mql5.com/en/docs/common/financial"},
+          {"name": "Conversion Functions", "url": "https://www.mql5.com/en/docs/common/conversion"},
+          {"name": "Time Functions", "url": "https://www.mql5.com/en/docs/common/time"},
+          {"name": "File Functions", "url": "https://www.mql5.com/en/docs/common/file"},
+          {"name": "Network Functions", "url": "https://www.mql5.com/en/docs/common/network"},
+          {"name": "Global Variables", "url": "https://www.mql5.com/en/docs/common/globalvariables"},
+          {"name": "String Manipulation", "url": "https://www.mql5.com/en/docs/common/string manipulation"}
+        ]
+      },
+      {
+        "name": "Array Functions",
+        "url": "https://www.mql5.com/en/docs/array",
+        "path": "array",
+        "description": "Array operations and functions",
+        "subsections": [
+          {"name": "Array Functions", "url": "https://www.mql5.com/en/docs/array/arrayfunctions"},
+          {"name": "ArraySort", "url": "https://www.mql5.com/en/docs/array/array_sort"},
+          {"name": "ArrayBsearch", "url": "https://www.mql5.com/en/docs/array/array_bsearch"},
+          {"name": "ArrayInitialize", "url": "https://www.mql5.com/en/docs/array/array_initialize"},
+          {"name": "ArrayIsSeries", "url": "https://www.mql5.com/en/docs/array/array_iss eries"},
+          {"name": "ArrayCopy", "url": "https://www.mql5.com/en/docs/array/array_copy"},
+          {"name": "ArrayCopyRates", "url": "https://www.mql5.com/en/docs/array/array_copyrates"},
+          {"name": "ArrayFree", "url": "https://www.mql5.com/en/docs/array/array_free"}
+        ]
+      },
+      {
+        "name": "Matrix and Vector Methods",
+        "url": "https://www.mql5.com/en/docs/matrix",
+        "path": "matrix",
+        "description": "Mathematical operations with matrices and vectors",
+        "subsections": [
+          {"name": "Matrix Methods", "url": "https://www.mql5.com/en/docs/matrix/matrix_methods"},
+          {"name": "Vector Methods", "url": "https://www.mql5.com/en/docs/matrix/vector_methods"},
+          {"name": "Matrix Operations", "url": "https://www.mql5.com/en/docs/matrix/matrix_operations"},
+          {"name": "Linear Algebra", "url": "https://www.mql5.com/en/docs/matrix/linear_algebra"}
+        ]
+      },
+      {
+        "name": "Conversion Functions",
+        "url": "https://www.mql5.com/en/docs/convert",
+        "path": "convert",
+        "description": "Type conversion functions",
+        "subsections": [
+          {"name": "StringToDouble", "url": "https://www.mql5.com/en/docs/convert/stringtodouble"},
+          {"name": "DoubleToString", "url": "https://www.mql5.com/en/docs/convert/doubletostring"},
+          {"name": "StringToInteger", "url": "https://www.mql5.com/en/docs/convert/stringtointeger"},
+          {"name": "IntegerToString", "url": "https://www.mql5.com/en/docs/convert/integertostring"},
+          {"name": "CharToString", "url": "https://www.mql5.com/en/docs/convert/chartostring"},
+          {"name": "StringToCharArray", "url": "https://www.mql5.com/en/docs/convert/stringtochararray"},
+          {"name": "TimeToString", "url": "https://www.mql5.com/en/docs/convert/timetostring"},
+          {"name": "StringToTime", "url": "https://www.mql5.com/en/docs/convert/stringtotime"},
+          {"name": "ColorToString", "url": "https://www.mql5.com/en/docs/convert/colortostring"},
+          {"name": "StringToColor", "url": "https://www.mql5.com/en/docs/convert/stringtocolor"}
+        ]
+      },
+      {
+        "name": "Math Functions",
+        "url": "https://www.mql5.com/en/docs/math",
+        "path": "math",
+        "description": "Mathematical and trigonometric functions",
+        "subsections": [
+          {"name": "Math Functions", "url": "https://www.mql5.com/en/docs/math/math_funcs"},
+          {"name": "Trigonometric Functions", "url": "https://www.mql5.com/en/docs/math/trigonometric"},
+          {"name": "Statistical Functions", "url": "https://www.mql5.com/en/docs/math/statistical"}
+        ]
+      },
+      {
+        "name": "String Functions",
+        "url": "https://www.mql5.com/en/docs/strings",
+        "path": "strings",
+        "description": "String manipulation functions",
+        "subsections": [
+          {"name": "String Functions", "url": "https://www.mql5.com/en/docs/strings/string_functions"},
+          {"name": "StringCompare", "url": "https://www.mql5.com/en/docs/strings/stringcompare"},
+          {"name": "StringConcatenate", "url": "https://www.mql5.com/en/docs/strings/stringconcatenate"},
+          {"name": "StringFind", "url": "https://www.mql5.com/en/docs/strings/stringfind"},
+          {"name": "StringGetChar", "url": "https://www.mql5.com/en/docs/strings/stringgetchar"},
+          {"name": "StringLen", "url": "https://www.mql5.com/en/docs/strings/stringlen"},
+          {"name": "StringReplace", "url": "https://www.mql5.com/en/docs/strings/stringreplace"},
+          {"name": "StringSetChar", "url": "https://www.mql5.com/en/docs/strings/stringsetchar"},
+          {"name": "StringSplit", "url": "https://www.mql5.com/en/docs/strings/stringsplit"},
+          {"name": "StringSubstr", "url": "https://www.mql5.com/en/docs/strings/stringsubstr"},
+          {"name": "StringTrimLeft", "url": "https://www.mql5.com/en/docs/strings/stringtrimleft"},
+          {"name": "StringTrimRight", "url": "https://www.mql5.com/en/docs/strings/stringtrimright"}
+        ]
+      },
+      {
+        "name": "Date and Time",
+        "url": "https://www.mql5.com/en/docs/dateandtime",
+        "path": "dateandtime",
+        "description": "Date and time functions",
+        "subsections": [
+          {"name": "Time Functions", "url": "https://www.mql5.com/en/docs/dateandtime/time_functions"},
+          {"name": "TimeCurrent", "url": "https://www.mql5.com/en/docs/dateandtime/timecurrent"},
+          {"name": "TimeTradeServer", "url": "https://www.mql5.com/en/docs/dateandtime/timetradeserver"},
+          {"name": "TimeLocal", "url": "https://www.mql5.com/en/docs/dateandtime/timelocal"},
+          {"name": "TimeGMT", "url": "https://www.mql5.com/en/docs/dateandtime/timegmt"},
+          {"name": "TimeDaylightSavings", "url": "https://www.mql5.com/en/docs/dateandtime/timedaylightsavings"},
+          {"name": "TimeToStruct", "url": "https://www.mql5.com/en/docs/dateandtime/timetostruct"},
+          {"name": "StructToTime", "url": "https://www.mql5.com/en/docs/dateandtime/structtotime"}
+        ]
+      },
+      {
+        "name": "Account Information",
+        "url": "https://www.mql5.com/en/docs/account",
+        "path": "account",
+        "description": "Account data and information functions",
+        "subsections": [
+          {"name": "AccountInfoDouble", "url": "https://www.mql5.com/en/docs/account/accountinfodouble"},
+          {"name": "AccountInfoInteger", "url": "https://www.mql5.com/en/docs/account/accountinfointeger"},
+          {"name": "AccountInfoString", "url": "https://www.mql5.com/en/docs/account/accountinfostring"},
+          {"name": "AccountInfo", "url": "https://www.mql5.com/en/docs/account/accountinfo"}
+        ]
+      },
+      {
+        "name": "Checkup",
+        "url": "https://www.mql5.com/en/docs/check",
+        "path": "check",
+        "description": "MQL5 program verification functions"
+      },
+      {
+        "name": "Event Handling",
+        "url": "https://www.mql5.com/en/docs/event_handlers",
+        "path": "event_handlers",
+        "description": "Event handlers and functions",
+        "subsections": [
+          {"name": "Event Handling Functions", "url": "https://www.mql5.com/en/docs/event_handlers/event_functions"},
+          {"name": "OnStart", "url": "https://www.mql5.com/en/docs/event_handlers/onstart"},
+          {"name": "OnInit", "url": "https://www.mql5.com/en/docs/event_handlers/oninit"},
+          {"name": "OnDeinit", "url": "https://www.mql5.com/en/docs/event_handlers/ondeinit"},
+          {"name": "OnTick", "url": "https://www.mql5.com/en/docs/event_handlers/ontick"},
+          {"name": "OnTimer", "url": "https://www.mql5.com/en/docs/event_handlers/ontimer"},
+          {"name": "OnChartEvent", "url": "https://www.mql5.com/en/docs/event_handlers/onchartevent"},
+          {"name": "OnTrade", "url": "https://www.mql5.com/en/docs/event_handlers/ontrade"},
+          {"name": "OnTradeTransaction", "url": "https://www.mql5.com/en/docs/event_handlers/ontradetransaction"},
+          {"name": "OnBookEvent", "url": "https://www.mql5.com/en/docs/event_handlers/onbookevent"},
+          {"name": "OnCalculate", "url": "https://www.mql5.com/en/docs/event_handlers/oncalculate"}
+        ]
+      },
+      {
+        "name": "Market Info",
+        "url": "https://www.mql5.com/en/docs/marketinformation",
+        "path": "marketinformation",
+        "description": "Market information functions",
+        "subsections": [
+          {"name": "SymbolInfoInteger", "url": "https://www.mql5.com/en/docs/marketinformation/symbolinfointeger"},
+          {"name": "SymbolInfoDouble", "url": "https://www.mql5.com/en/docs/marketinformation/symbolinfodouble"},
+          {"name": "SymbolInfoString", "url": "https://www.mql5.com/en/docs/marketinformation/symbolinfostring"},
+          {"name": "SymbolInfoTick", "url": "https://www.mql5.com/en/docs/marketinformation/symbolinfotick"},
+          {"name": "MarketInfo", "url": "https://www.mql5.com/en/docs/marketinformation/marketinfo"},
+          {"name": "SymbolsTotal", "url": "https://www.mql5.com/en/docs/marketinformation/symbolstotal"},
+          {"name": "SymbolName", "url": "https://www.mql5.com/en/docs/marketinformation/symbolname"}
+        ]
+      },
+      {
+        "name": "Economic Calendar",
+        "url": "https://www.mql5.com/en/docs/calendar",
+        "path": "calendar",
+        "description": "Economic calendar functions",
+        "subsections": [
+          {"name": "Calendar Functions", "url": "https://www.mql5.com/en/docs/calendar/calendar_functions"}
+        ]
+      },
+      {
+        "name": "Timeseries and Indicators Access",
+        "url": "https://www.mql5.com/en/docs/series",
+        "path": "series",
+        "description": "Timeseries and indicator data access",
+        "subsections": [
+          {"name": "Timeseries Functions", "url": "https://www.mql5.com/en/docs/series/timeseries_functions"},
+          {"name": "iOpen", "url": "https://www.mql5.com/en/docs/series/iopen"},
+          {"name": "iHigh", "url": "https://www.mql5.com/en/docs/series/ihigh"},
+          {"name": "iLow", "url": "https://www.mql5.com/en/docs/series/ilow"},
+          {"name": "iClose", "url": "https://www.mql5.com/en/docs/series/iclose"},
+          {"name": "iVolume", "url": "https://www.mql5.com/en/docs/series/ivolume"},
+          {"name": "iTime", "url": "https://www.mql5.com/en/docs/series/itime"},
+          {"name": "iBarShift", "url": "https://www.mql5.com/en/docs/series/ibarshift"},
+          {"name": "iBars", "url": "https://www.mql5.com/en/docs/series/ibars"},
+          {"name": "iBarShift", "url": "https://www.mql5.com/en/docs/series/ibarshift"},
+          {"name": "CopyRates", "url": "https://www.mql5.com/en/docs/series/copyrates"},
+          {"name": "CopyTime", "url": "https://www.mql5.com/en/docs/series/copytime"},
+          {"name": "CopyOpen", "url": "https://www.mql5.com/en/docs/series/copyopen"},
+          {"name": "CopyHigh", "url": "https://www.mql5.com/en/docs/series/copyhigh"},
+          {"name": "CopyLow", "url": "https://www.mql5.com/en/docs/series/copylow"},
+          {"name": "CopyClose", "url": "https://www.mql5.com/en/docs/series/copyclose"},
+          {"name": "CopyVolume", "url": "https://www.mql5.com/en/docs/series/copyvolume"}
+        ]
+      },
+      {
+        "name": "Custom Symbols",
+        "url": "https://www.mql5.com/en/docs/customsymbols",
+        "path": "customsymbols",
+        "description": "Custom symbol management functions"
+      },
+      {
+        "name": "Chart Operations",
+        "url": "https://www.mql5.com/en/docs/chart_operations",
+        "path": "chart_operations",
+        "description": "Chart manipulation functions",
+        "subsections": [
+          {"name": "Chart Functions", "url": "https://www.mql5.com/en/docs/chart_operations/chart_functions"},
+          {"name": "ChartOpen", "url": "https://www.mql5.com/en/docs/chart_operations/chartopen"},
+          {"name": "ChartClose", "url": "https://www.mql5.com/en/docs/chart_operations/chartclose"},
+          {"name": "ChartID", "url": "https://www.mql5.com/en/docs/chart_operations/chartid"},
+          {"name": "ChartRedraw", "url": "https://www.mql5.com/en/docs/chart_operations/chartredraw"},
+          {"name": "ChartFirst", "url": "https://www.mql5.com/en/docs/chart_operations/chartfirst"},
+          {"name": "ChartNext", "url": "https://www.mql5.com/en/docs/chart_operations/chartnext"},
+          {"name": "ChartApplyTemplate", "url": "https://www.mql5.com/en/docs/chart_operations/chartapplytemplate"},
+          {"name": "ChartSaveTemplate", "url": "https://www.mql5.com/en/docs/chart_operations/chartsavetemplate"},
+          {"name": "ChartNavigate", "url": "https://www.mql5.com/en/docs/chart_operations/chartnavigate"},
+          {"name": "ChartSetInteger", "url": "https://www.mql5.com/en/docs/chart_operations/chartsetinteger"},
+          {"name": "ChartSetDouble", "url": "https://www.mql5.com/en/docs/chart_operations/chartsetdouble"},
+          {"name": "ChartSetString", "url": "https://www.mql5.com/en/docs/chart_operations/chartsetstring"}
+        ]
+      },
+      {
+        "name": "Trade Functions",
+        "url": "https://www.mql5.com/en/docs/trading",
+        "path": "trading",
+        "description": "Trading functions for order management",
+        "subsections": [
+          {"name": "Order Functions", "url": "https://www.mql5.com/en/docs/trading/order_functions"},
+          {"name": "OrderSend", "url": "https://www.mql5.com/en/docs/trading/ordersend"},
+          {"name": "OrderCalcProfit", "url": "https://www.mql5.com/en/docs/trading/ordercalcprofit"},
+          {"name": "OrdersTotal", "url": "https://www.mql5.com/en/docs/trading/orderstotal"},
+          {"name": "OrderSelect", "url": "https://www.mql5.com/en/docs/trading/orderselect"},
+          {"name": "OrderGetDouble", "url": "https://www.mql5.com/en/docs/trading/ordergetdouble"},
+          {"name": "OrderGetInteger", "url": "https://www.mql5.com/en/docs/trading/ordergetinteger"},
+          {"name": "OrderGetString", "url": "https://www.mql5.com/en/docs/trading/ordergetstring"},
+          {"name": "Position Functions", "url": "https://www.mql5.com/en/docs/trading/position_functions"},
+          {"name": "PositionsTotal", "url": "https://www.mql5.com/en/docs/trading/positionstotal"},
+          {"name": "PositionSelect", "url": "https://www.mql5.com/en/docs/trading/positionselect"},
+          {"name": "PositionGetDouble", "url": "https://www.mql5.com/en/docs/trading/positiongetdouble"},
+          {"name": "PositionGetInteger", "url": "https://www.mql5.com/en/docs/trading/positiongetinteger"},
+          {"name": "PositionGetString", "url": "https://www.mql5.com/en/docs/trading/positiongetstring"},
+          {"name": "History Functions", "url": "https://www.mql5.com/en/docs/trading/history_functions"},
+          {"name": "HistoryOrderSelect", "url": "https://www.mql5.com/en/docs/trading/historyorderselect"},
+          {"name": "HistoryDealSelect", "url": "https://www.mql5.com/en/docs/trading/historydealselect"},
+          {"name": "HistoryOrdersTotal", "url": "https://www.mql5.com/en/docs/trading/historyorderstotal"},
+          {"name": "HistoryDealsTotal", "url": "https://www.mql5.com/en/docs/trading/historydealstotal"}
+        ]
+      },
+      {
+        "name": "Trade Signals",
+        "url": "https://www.mql5.com/en/docs/signals",
+        "path": "signals",
+        "description": "Trade signals functions"
+      },
+      {
+        "name": "Network Functions",
+        "url": "https://www.mql5.com/en/docs/network",
+        "path": "network",
+        "description": "Network and web request functions"
+      },
+      {
+        "name": "Global Variables of the Terminal",
+        "url": "https://www.mql5.com/en/docs/globals",
+        "path": "globals",
+        "description": "Terminal global variable functions",
+        "subsections": [
+          {"name": "GlobalVariableTemp", "url": "https://www.mql5.com/en/docs/globals/globalvariabletemp"},
+          {"name": "GlobalVariableCheck", "url": "https://www.mql5.com/en/docs/globals/globalvariablecheck"},
+          {"name": "GlobalVariableSet", "url": "https://www.mql5.com/en/docs/globals/globalvariableset"},
+          {"name": "GlobalVariableGet", "url": "https://www.mql5.com/en/docs/globals/globalvariableget"},
+          {"name": "GlobalVariableDel", "url": "https://www.mql5.com/en/docs/globals/globalvariabledel"},
+          {"name": "GlobalVariablesFlush", "url": "https://www.mql5.com/en/docs/globals/globalvariablesflush"},
+          {"name": "GlobalVariablesDeleteAll", "url": "https://www.mql5.com/en/docs/globals/globalvariablesdeleteall"},
+          {"name": "GlobalVariableName", "url": "https://www.mql5.com/en/docs/globals/globalvariablename"},
+          {"name": "GlobalVariablesTotal", "url": "https://www.mql5.com/en/docs/globals/globalvariablestotal"}
+        ]
+      },
+      {
+        "name": "File Functions",
+        "url": "https://www.mql5.com/en/docs/files",
+        "path": "files",
+        "description": "File operations and functions",
+        "subsections": [
+          {"name": "File Functions", "url": "https://www.mql5.com/en/docs/files/file_functions"},
+          {"name": "FileOpen", "url": "https://www.mql5.com/en/docs/files/fileopen"},
+          {"name": "FileClose", "url": "https://www.mql5.com/en/docs/files/fileclose"},
+          {"name": "FileDelete", "url": "https://www.mql5.com/en/docs/files/filedelete"},
+          {"name": "FileReadNumber", "url": "https://www.mql5.com/en/docs/files/filereadnumber"},
+          {"name": "FileReadString", "url": "https://www.mql5.com/en/docs/files/filereadstring"},
+          {"name": "FileWrite", "url": "https://www.mql5.com/en/docs/files/filewrite"},
+          {"name": "FileWriteString", "url": "https://www.mql5.com/en/docs/files/filewritestring"},
+          {"name": "FileIsEnding", "url": "https://www.mql5.com/en/docs/files/fileisending"},
+          {"name": "FileIsLineEnding", "url": "https://www.mql5.com/en/docs/files/fileislineending"},
+          {"name": "FileSize", "url": "https://www.mql5.com/en/docs/files/filesize"},
+          {"name": "FileSeek", "url": "https://www.mql5.com/en/docs/files/fileseek"},
+          {"name": "FileTell", "url": "https://www.mql5.com/en/docs/files/filetell"}
+        ]
+      },
+      {
+        "name": "Custom Indicators",
+        "url": "https://www.mql5.com/en/docs/customind",
+        "path": "customind",
+        "description": "Custom indicator creation and functions"
+      },
+      {
+        "name": "Object Functions",
+        "url": "https://www.mql5.com/en/docs/objects",
+        "path": "objects",
+        "description": "Graphic object functions",
+        "subsections": [
+          {"name": "Object Functions", "url": "https://www.mql5.com/en/docs/objects/object_functions"},
+          {"name": "ObjectCreate", "url": "https://www.mql5.com/en/docs/objects/objectcreate"},
+          {"name": "ObjectDelete", "url": "https://www.mql5.com/en/docs/objects/objectdelete"},
+          {"name": "ObjectFind", "url": "https://www.mql5.com/en/docs/objects/objectfind"},
+          {"name": "ObjectGetDouble", "url": "https://www.mql5.com/en/docs/objects/objectgetdouble"},
+          {"name": "ObjectGetInteger", "url": "https://www.mql5.com/en/docs/objects/objectgetinteger"},
+          {"name": "ObjectGetString", "url": "https://www.mql5.com/en/docs/objects/objectgetstring"},
+          {"name": "ObjectSetDouble", "url": "https://www.mql5.com/en/docs/objects/objectsetdouble"},
+          {"name": "ObjectSetInteger", "url": "https://www.mql5.com/en/docs/objects/objectsetinteger"},
+          {"name": "ObjectSetString", "url": "https://www.mql5.com/en/docs/objects/objectsetstring"},
+          {"name": "ObjectsDeleteAll", "url": "https://www.mql5.com/en/docs/objects/objectsdeleteall"},
+          {"name": "ObjectsTotal", "url": "https://www.mql5.com/en/docs/objects/objectstotal"},
+          {"name": "ObjectName", "url": "https://www.mql5.com/en/docs/objects/objectname"}
+        ]
+      },
+      {
+        "name": "Technical Indicators",
+        "url": "https://www.mql5.com/en/docs/indicators",
+        "path": "indicators",
+        "description": "Built-in technical indicator functions",
+        "subsections": [
+          {"name": "Indicator Functions", "url": "https://www.mql5.com/en/docs/indicators/indicator_functions"},
+          {"name": "ADX", "url": "https://www.mql5.com/en/docs/indicators/adx"},
+          {"name": "ATR", "url": "https://www.mql5.com/en/docs/indicators/atr"},
+          {"name": "AO", "url": "https://www.mql5.com/en/docs/indicators/ao"},
+          {"name": "AC", "url": "https://www.mql5.com/en/docs/indicators/ac"},
+          {"name": "Bands", "url": "https://www.mql5.com/en/docs/indicators/bands"},
+          {"name": "BullsPower", "url": "https://www.mql5.com/en/docs/indicators/bullspower"},
+          {"name": "BearsPower", "url": "https://www.mql5.com/en/docs/indicators/bearspower"},
+          {"name": "BWMFI", "url": "https://www.mql5.com/en/docs/indicators/bwmfi"},
+          {"name": "BWMFI", "url": "https://www.mql5.com/en/docs/indicators/bwmfi"},
+          {"name": "CCI", "url": "https://www.mql5.com/en/docs/indicators/cci"},
+          {"name": "DEMA", "url": "https://www.mql5.com/en/docs/indicators/dema"},
+          {"name": "DEMarker", "url": "https://www.mql5.com/en/docs/indicators/demarker"},
+          {"name": "Envelopes", "url": "https://www.mql5.com/en/docs/indicators/envelopes"},
+          {"name": "Force", "url": "https://www.mql5.com/en/docs/indicators/force"},
+          {"name": "Fractals", "url": "https://www.mql5.com/en/docs/indicators/fractals"},
+          {"name": "Gator", "url": "https://www.mql5.com/en/docs/indicators/gator"},
+          {"name": "Ichimoku", "url": "https://www.mql5.com/en/docs/indicators/ichimoku"},
+          {"name": "MA", "url": "https://www.mql5.com/en/docs/indicators/ma"},
+          {"name": "MACD", "url": "https://www.mql5.com/en/docs/indicators/macd"},
+          {"name": "MFI", "url": "https://www.mql5.com/en/docs/indicators/mfi"},
+          {"name": "Mom", "url": "https://www.mql5.com/en/docs/indicators/mom"},
+          {"name": "OBV", "url": "https://www.mql5.com/en/docs/indicators/obv"},
+          {"name": "OsMA", "url": "https://www.mql5.com/en/docs/indicators/osma"},
+          {"name": "RSI", "url": "https://www.mql5.com/en/docs/indicators/rsi"},
+          {"name": "RVI", "url": "https://www.mql5.com/en/docs/indicators/rvi"},
+          {"name": "SAR", "url": "https://www.mql5.com/en/docs/indicators/sar"},
+          {"name": "Stochastic", "url": "https://www.mql5.com/en/docs/indicators/stochastic"},
+          {"name": "TEMA", "url": "https://www.mql5.com/en/docs/indicators/tema"},
+          {"name": "WPR", "url": "https://www.mql5.com/en/docs/indicators/wpr"}
+        ]
+      },
+      {
+        "name": "Working with Optimization Results",
+        "url": "https://www.mql5.com/en/docs/optimization_frames",
+        "path": "optimization_frames",
+        "description": "Strategy testing and optimization functions"
+      },
+      {
+        "name": "Working with Events",
+        "url": "https://www.mql5.com/en/docs/eventfunctions",
+        "path": "eventfunctions",
+        "description": "Event management functions"
+      },
+      {
+        "name": "Working with OpenCL",
+        "url": "https://www.mql5.com/en/docs/opencl",
+        "path": "opencl",
+        "description": "OpenCL parallel computing functions"
+      },
+      {
+        "name": "Working with databases",
+        "url": "https://www.mql5.com/en/docs/database",
+        "path": "database",
+        "description": "Database operations and functions"
+      },
+      {
+        "name": "Working with DirectX",
+        "url": "https://www.mql5.com/en/docs/directx",
+        "path": "directx",
+        "description": "DirectX graphics functions"
+      },
+      {
+        "name": "Python Integration",
+        "url": "https://www.mql5.com/en/docs/python_metatrader5",
+        "path": "python_metatrader5",
+        "description": "Python API integration with MetaTrader 5"
+      },
+      {
+        "name": "ONNX models",
+        "url": "https://www.mql5.com/en/docs/onnx",
+        "path": "onnx",
+        "description": "ONNX machine learning model integration"
+      },
+      {
+        "name": "Standard Library",
+        "url": "https://www.mql5.com/en/docs/standardlibrary",
+        "path": "standardlibrary",
+        "description": "MQL5 Standard Library classes and components",
+        "subsections": [
+          {
+            "name": "Mathematics",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/mathematics",
+            "path": "Include\\Math\\",
+            "description": "Math functions and classes"
+          },
+          {
+            "name": "OpenCL",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/copencl",
+            "path": "Include\\OpenCL\\",
+            "description": "OpenCL wrapper classes"
+          },
+          {
+            "name": "Basic Class CObject",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/cobject",
+            "path": "Include\\",
+            "description": "Base object class for all library classes"
+          },
+          {
+            "name": "Data Collections",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/datastructures",
+            "path": "Include\\Arrays\\",
+            "description": "Array and list data structures"
+          },
+          {
+            "name": "Generic Data Collections",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/generic",
+            "path": "Include\\Generic\\",
+            "description": "Generic collection classes"
+          },
+          {
+            "name": "Files",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/fileoperations",
+            "path": "Include\\Files\\",
+            "description": "File operation classes"
+          },
+          {
+            "name": "Strings",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/stringoperations",
+            "path": "Include\\Strings\\",
+            "description": "String manipulation classes"
+          },
+          {
+            "name": "Graphic Objects",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/chart_object_classes",
+            "path": "Include\\Objects\\",
+            "description": "Chart object wrapper classes"
+          },
+          {
+            "name": "Custom Graphics",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/canvasgraphics",
+            "path": "Include\\Canvas\\",
+            "description": "Custom graphics and canvas classes"
+          },
+          {
+            "name": "3D Graphics",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/3dgraphics",
+            "path": "Include\\Canvas\\",
+            "description": "3D graphics rendering classes"
+          },
+          {
+            "name": "Price Charts",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/cchart",
+            "path": "Include\\Charts\\",
+            "description": "Price chart classes"
+          },
+          {
+            "name": "Scientific Charts",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/graphics",
+            "path": "Include\\Graphics\\",
+            "description": "Scientific chart visualization classes"
+          },
+          {
+            "name": "Indicators",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/technicalindicators",
+            "path": "Include\\Indicators\\",
+            "description": "Technical indicator classes"
+          },
+          {
+            "name": "Trade Classes",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/tradeclasses",
+            "path": "Include\\Trade\\",
+            "description": "Trading functionality classes"
+          },
+          {
+            "name": "Strategy Modules",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/expertclasses",
+            "path": "Include\\Expert\\",
+            "description": "Expert advisor strategy classes"
+          },
+          {
+            "name": "Panels and Dialogs",
+            "url": "https://www.mql5.com/en/docs/standardlibrary/controls",
+            "path": "Include\\Controls\\",
+            "description": "UI controls and dialog classes"
+          }
+        ]
+      },
+      {
+        "name": "Moving from MQL4",
+        "url": "https://www.mql5.com/en/docs/migration",
+        "path": "migration",
+        "description": "MQL4 to MQL5 migration guide"
+      },
+      {
+        "name": "List of MQL5 Functions",
+        "url": "https://www.mql5.com/en/docs/function_indices",
+        "path": "function_indices",
+        "description": "Alphabetical index of all MQL5 functions"
+      },
+      {
+        "name": "List of MQL5 Constants",
+        "url": "https://www.mql5.com/en/docs/constant_indices",
+        "path": "constant_indices",
+        "description": "Alphabetical index of all MQL5 constants"
+      }
+    ],
+    "books": [
+      {
+        "name": "MQL5 Programming for Traders",
+        "url": "https://www.mql5.com/en/book",
+        "description": "Complete MQL5 programming tutorial"
+      },
+      {
+        "name": "Neural Networks for Algorithmic Trading with MQL5",
+        "url": "https://www.mql5.com/en/neurobook",
+        "description": "Machine learning and neural networks guide"
+      }
+    ],
+    "resources": [
+      {
+        "name": "Articles",
+        "url": "https://www.mql5.com/en/articles",
+        "description": "MQL5 development articles"
+      },
+      {
+        "name": "CodeBase",
+        "url": "https://www.mql5.com/en/code",
+        "description": "Free code examples and applications"
+      },
+      {
+        "name": "Forum",
+        "url": "https://www.mql5.com/en/forum",
+        "description": "MQL5 community forum"
+      },
+      {
+        "name": "Market",
+        "url": "https://www.mql5.com/en/market",
+        "description": "Trading applications marketplace"
+      },
+      {
+        "name": "Freelance",
+        "url": "https://www.mql5.com/en/job",
+        "description": "Order custom development"
+      }
+    ]
+  }
+}
