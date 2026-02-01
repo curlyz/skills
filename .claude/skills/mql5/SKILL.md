@@ -115,6 +115,20 @@ Detailed reference documentation is organized in `references/` (see **INDEX.md**
 - **`checkup.md`** - Program verification functions
 - **`standard_library.md`** - Built-in classes overview
 
+**Advanced Features:**
+- **`matrix_and_vector_methods.md`** - Mathematical operations with matrices and vectors for machine learning
+- **`onnx_models.md`** - ONNX machine learning model integration
+- **`working_with_opencl.md`** - OpenCL parallel computing on GPU
+- **`working_with_databases.md`** - SQLite database operations
+- **`working_with_directx.md`** - DirectX 11 3D graphics functions
+- **`network_functions.md`** - Network and web requests
+- **`python_integration.md`** - Python API integration with MetaTrader 5
+- **`economic_calendar.md`** - Economic calendar functions and event data
+- **`custom_symbols.md`** - Custom symbol creation and management
+- **`trade_signals.md`** - Trade signals management and copying
+
+**See also:** `references/INDEX.md` for the complete list of all 36+ documentation files.
+
 When working on specific features, read the corresponding reference file for detailed API documentation.
 
 ### 3. Use Templates

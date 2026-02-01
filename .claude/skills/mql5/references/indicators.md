@@ -1,35 +1,97 @@
-# Technical Indicator Functions - MQL5 Reference
+---
+title: Technical Indicators and Timeseries
+source: https://www.mql5.com/en/docs/standardlibrary/technicalindicators
+fetched: 2025-02-01
+section: standardlibrary
+category: technicalindicators
+---
 
-## Overview
+# Technical Indicators and Timeseries
 
-All functions like iMA, iAC, iMACD, iIchimoku etc. create a copy of the corresponding technical indicator in the global cache of the client terminal. If a copy of the indicator with such parameters already exists, the new copy is not created, and the counter of references to the existing copy increases.
+**Source:** [https://www.mql5.com/en/docs/standardlibrary/technicalindicators](https://www.mql5.com/en/docs/standardlibrary/technicalindicators)
 
-These functions return the handle of the appropriate copy of the indicator. Further, using this handle, you can receive data calculated by the corresponding indicator. The corresponding buffer data (technical indicators contain calculated data in their internal buffers, which can vary from 1 to 5, depending on the indicator) can be copied to a mql5-program using the CopyBuffer() function.
+**Fetched:** 2025-02-01
 
-## Important Notes
+---
 
-- You can't refer to the indicator data right after it has been created, because calculation of indicator values requires some time, so it's better to create indicator handles in OnInit().
-- Function iCustom() creates the corresponding custom indicator, and returns its handle in case it is successfully create. Custom indicators can contain up to 512 indicator buffers, the contents of which can also be obtained by the CopyBuffer() function, using the obtained handle.
-- There is a universal method for creating any technical indicator using the IndicatorCreate() function.
+::::: top-band
+:::: path
+::: shortlinks
+[MQL5 Reference](/en/docs "MQL5 Reference"){.boldenPath}[]{.arrow_right
+style="margin: 0 6px;"}[Standard
+Library](/en/docs/standardlibrary "Standard Library"){.boldenPath}[]{.arrow_right
+style="margin: 0 6px;"}[Indicators]{.boldenPath .nowrap} 
+:::
+::::
+:::::
 
-## IndicatorCreate Function
+:::::::::::::: {style="overflow: hidden;"}
+:::: {.left-panel .docsTree style="width: 253px;"}
+-   [Base
+    classes](/en/docs/standardlibrary/technicalindicators/cindicators "Base classes")
+-   [Timeseries
+    classes](/en/docs/standardlibrary/technicalindicators/timeseries "Timeseries classes")
+-   [Trend
+    Indicators](/en/docs/standardlibrary/technicalindicators/trendindicators "Trend Indicators")
+-   [Oscillators](/en/docs/standardlibrary/technicalindicators/oscillatorindicators "Oscillators"){.nowrap}
+-   [Volume
+    Indicators](/en/docs/standardlibrary/technicalindicators/volumeindicators "Volume Indicators")
+-   [Bill Williams
+    Indicators](/en/docs/standardlibrary/technicalindicators/bwindicators "Bill Williams Indicators")
+-   [Custom
+    indicators](/en/docs/standardlibrary/technicalindicators/customindicator "Custom indicators")
 
-The IndicatorCreate() function accepts the following data as input parameters:
+::: directHelp
+:::
+::::
 
-- symbol name;
-- timeframe;
-- type of the indicator to create;
-- number of input parameters of the indicator;
-- an array of MqlParam type containing all the necessary input parameters.
+:::::: docsContainer
+:::: {#help}
+# Technical Indicators and Timeseries
 
-## Memory Management
+[This section contains the technical details of the technical indicator
+and timeseries classes and description of the corresponding components
+of the standard MQL5 library.]{.f_Text}
 
-The computer memory can be freed from an indicator that is no more utilized, using the IndicatorRelease() function, to which the indicator handle is passed.
+[The use of the technical indicator and timeseries classes will save
+time in developing applications (scripts, Expert Advisors).]{.f_Text}
 
-## Best Practices
+[The MQL5 Standard Library (in terms of technical indicators and
+timeseries) is located in the working directory of the terminal in the
+Include\\Indicators folder.]{.f_Text}
 
-Repeated call of the indicator function with the same parameters within one mql5-program does not lead to a multiple increase of the reference counter; the counter will be increased only once by 1. However, it's recommended to get the indicators handles in function OnInit() or in the class constructor, and further use these handles in other functions. The reference counter decreases when a mql5-program is deinitialized.
+::: {style="text-align: justify; text-indent: 0; padding: 0 0 0 0; margin: 8px 17px 7px 17px;"}
+  [Class/group]{.f_fortable style="font-weight: bold;"}                                                              [Description]{.f_fortable style="font-weight: bold;"}
+  ------------------------------------------------------------------------------------------------------------------ ---------------------------------------------------------
+  [[Base classes](/en/docs/standardlibrary/technicalindicators/cindicators){.topiclink}]{.f_fortable}                [Group of base and auxiliary classes]{.f_fortable}
+  [[Timeseries classes](/en/docs/standardlibrary/technicalindicators/timeseries){.topiclink}]{.f_fortable}           [Group of timeseries classes]{.f_fortable}
+  [[Trend Indicators](/en/docs/standardlibrary/technicalindicators/trendindicators){.topiclink}]{.f_fortable}        [Group of Trend indicator classes]{.f_fortable}
+  [[Oscillators](/en/docs/standardlibrary/technicalindicators/oscillatorindicators){.topiclink}]{.f_fortable}        [Group of Oscillator indicator classes]{.f_fortable}
+  [[Volume Indicators](/en/docs/standardlibrary/technicalindicators/volumeindicators){.topiclink}]{.f_fortable}      [Group of Volume indicator classes]{.f_fortable}
+  [[Bill Williams Indicators](/en/docs/standardlibrary/technicalindicators/bwindicators){.topiclink}]{.f_fortable}   [Group of Bill Williams indicator classes]{.f_fortable}
+  [[Custom indicators](/en/docs/standardlibrary/technicalindicators/customindicator){.topiclink}]{.f_fortable}       [Custom indicator class]{.f_fortable}
+:::
+::::
 
-## Parameters
+::: {style="height: 1px; overflow: hidden; clear: both;"}
+:::
+::::::
 
-All indicator functions have at least 2 parameters - symbol and period. The NULL value of the symbol means the current symbol, the 0 value of the period means the current timeframe.
+::::: docsNav
+::: {style="float: left;"}
+[]{.arrow_left
+style="margin-right: 4px;"}[Width](/en/docs/standardlibrary/graphics/cgraphic/cgraphicwidth "Width"){.nowrap}
+:::
+
+::: {style="float: right; margin-right: 4px;"}
+[Base
+classes](/en/docs/standardlibrary/technicalindicators/cindicators "Base classes")[]{.arrow_right
+style="margin-left: 4px;"}
+:::
+:::::
+
+:::: {.docsNav .docsNav__sub}
+::: {#wdausxxqrpvhekbwjrjlhqjghyhesrqqau .rgb5378kzoesc9r9p .rgb5378kzoesc9r9p_docs .g4u1knw3w}
+:::
+::::
+::::::::::::::

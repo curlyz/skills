@@ -1,27 +1,78 @@
-# String Functions - MQL5 Reference
+---
+title: String operations
+source: https://www.mql5.com/en/docs/standardlibrary/stringoperations
+fetched: 2025-02-01
+section: standardlibrary
+category: stringoperations
+---
 
-This is a group of functions intended for working with data of the string type.
+# String operations
 
-## String Functions Reference
+**Source:** [https://www.mql5.com/en/docs/standardlibrary/stringoperations](https://www.mql5.com/en/docs/standardlibrary/stringoperations)
 
-| Function | Action |
-| --- | --- |
-| StringAdd | Adds a string to the end of another string |
-| StringBufferLen | Returns the size of buffer allocated for the string |
-| StringCompare | Compares two strings and returns 1 if the first string is greater than the second; 0 - if the strings are equal; -1 (minus 1) - if the first string is less than the second one |
-| StringConcatenate | Forms a string of parameters passed |
-| StringFill | Fills out a specified string by selected symbols |
-| StringFind | Search for a substring in a string |
-| StringGetCharacter | Returns the value of a number located in the specified string position |
-| StringInit | Initializes string by specified symbols and provides the specified string length |
-| StringLen | Returns the number of symbols in a string |
-| StringSetLength | Sets a specified length (in characters) for a string |
-| StringReplace | Replaces all the found substrings of a string by a set sequence of symbols |
-| StringReserve | Reserves the buffer of a specified size for a string in memory. |
-| StringSetCharacter | Returns a copy of a string with a changed value of a symbol in a specified position |
-| StringSplit | Gets substrings by a specified separator from the specified string, returns the number of substrings obtained |
-| StringSubstr | Extracts a substring from a text string starting from a specified position |
-| StringToLower | Transforms all symbols of a selected string to lowercase |
-| StringToUpper | Transforms all symbols of a selected string into capitals |
-| StringTrimLeft | Cuts line feed characters, spaces and tabs in the left part of the string |
-| StringTrimRight | Cuts line feed characters, spaces and tabs in the right part of the string |
+**Fetched:** 2025-02-01
+
+---
+
+::::: top-band
+:::: path
+::: shortlinks
+[MQL5 Reference](/en/docs "MQL5 Reference"){.boldenPath}[]{.arrow_right
+style="margin: 0 6px;"}[Standard
+Library](/en/docs/standardlibrary "Standard Library"){.boldenPath}[]{.arrow_right
+style="margin: 0 6px;"}[Strings]{.boldenPath .nowrap} 
+:::
+::::
+:::::
+
+:::::::::::::: {style="overflow: hidden;"}
+:::: {.left-panel .docsTree style="width: 253px;"}
+-   [CString](/en/docs/standardlibrary/stringoperations/cstring "CString"){.nowrap}
+
+::: directHelp
+:::
+::::
+
+:::::: docsContainer
+:::: {#help}
+# String operations
+
+[This section contains the technical details of the string operations
+classes and descriptions of the corresponding components of the MQL5
+standard library.]{.f_Text}
+
+[The use of string operations classes will save time in developing
+applications processing textual data.]{.f_Text}
+
+[The MQL5 standard library (in terms of string operations) is located in
+the working directory of the terminal in the Include\\Strings
+folder.]{.f_Text}
+
+::: {style="text-align: justify; text-indent: 0; padding: 0 0 0 0; margin: 8px 17px 7px 17px;"}
+  [Class]{.f_fortable style="font-weight: bold;"}                                           [Description]{.f_fortable style="font-weight: bold;"}
+  ----------------------------------------------------------------------------------------- -------------------------------------------------------
+  [[CString](/en/docs/standardlibrary/stringoperations/cstring){.topiclink}]{.f_fortable}   [Class for string operations]{.f_fortable}
+:::
+::::
+
+::: {style="height: 1px; overflow: hidden; clear: both;"}
+:::
+::::::
+
+::::: docsNav
+::: {style="float: left;"}
+[]{.arrow_left
+style="margin-right: 4px;"}[ReadString](/en/docs/standardlibrary/fileoperations/cfiletxt/cfiletxtreadstring "ReadString"){.nowrap}
+:::
+
+::: {style="float: right; margin-right: 4px;"}
+[CString](/en/docs/standardlibrary/stringoperations/cstring "CString"){.nowrap}[]{.arrow_right
+style="margin-left: 4px;"}
+:::
+:::::
+
+:::: {.docsNav .docsNav__sub}
+::: {#wdausxxqrpvhekbwjrjlhqjghyhesrqqau .rgb5378kzoesc9r9p .rgb5378kzoesc9r9p_docs .g4u1knw3w}
+:::
+::::
+::::::::::::::
