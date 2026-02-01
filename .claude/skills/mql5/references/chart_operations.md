@@ -6,12 +6,42 @@ Thus, do not expect an immediate update of the chart after calling asynchronous 
 
 ## Table of Contents
 
+- [Quick Start](#quick-start)
 - [Functions List](#functions-list)
 - [Chart ID Operations](#chart-id-operations)
 - [Chart Properties](#chart-properties)
 - [Working with Chart Windows](#working-with-chart-windows)
 - [Screen Coordinates](#screen-coordinates)
+- [Multi-Chart Management](#multi-chart-management)
+- [Chart Automation Examples](#chart-automation-examples)
+- [Performance Considerations](#performance-considerations)
+- [Event Handling](#event-handling)
 - [See Also](#see-also)
+
+---
+
+## Quick Start
+
+### Essential Chart Operations
+
+```mql5
+// Get current chart ID
+long chartID = ChartID();
+
+// Open new chart
+long newChart = ChartOpen("EURUSD", PERIOD_H1);
+
+// Change chart symbol/period
+ChartSetSymbolPeriod(0, "GBPUSD", PERIOD_M15);
+
+// Force redraw
+ChartRedraw(0);
+
+// Close chart
+ChartClose(newChart);
+```
+
+---
 
 ## Functions List
 

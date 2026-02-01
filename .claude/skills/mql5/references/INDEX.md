@@ -1,7 +1,7 @@
 # MQL5 Documentation Index
 
 **Source:** https://www.mql5.com/en/docs
-**Last Updated:** 2025-02-01
+**Last Updated:** 2025-02-01 (Updated: 2025-02-01)
 
 This index provides comprehensive navigation to all MQL5 reference documentation available in this skill. Use this as your main hub for finding specific MQL5 topics, functions, and concepts.
 
@@ -29,12 +29,20 @@ This index provides comprehensive navigation to all MQL5 reference documentation
 
 ## 🎉 Recent Improvements (February 2025)
 
-### New Critical Files Created
+### New Critical Files Created (Priority 1 & 2 Complete!)
+- **predefined_variables.md** ⭐ **P1** - Request, Tick, Indicator, and Event predefined variables
+- **namespace.md** ⭐ **P1** - Namespace definition, scope resolution, and best practices
+- **global_variables.md** ⭐ **P2** - Global variable functions for data sharing across modules
+- **optimization_frames.md** ⭐ **P2** - Strategy tester optimization frames and parameters
+- **mql4_migration.md** ⭐ **P2** - Complete MQL4 to MQL5 migration guide
+
+### Previously Added Files
 - **common_functions.md** - Essential utility functions for debugging, alerts, and program control
 - **object_functions.md** - Comprehensive graphical object management and manipulation
 - **timeseries_functions.md** - Complete timeseries data access functions (CopyOpen, CopyClose, etc.)
 
 ### Documentation Enhancements
+- **5 Priority 1 & 2 critical files completed** - All critical and important gaps now filled
 - **15+ files significantly enhanced** with improved structure, examples, and cross-references
 - **All files now have standardized frontmatter** with metadata, source URLs, and tags
 - **12+ files now include proper Table of Contents** for easy navigation
@@ -101,6 +109,7 @@ This index provides comprehensive navigation to all MQL5 reference documentation
    - [Machine Learning](#machine-learning)
    - [Network & Integration](#network--integration)
    - [Graphics & Visualization](#graphics--visualization)
+   - [Testing & Optimization](#testing--optimization)
 
 7. [Utilities](#utilities)
    - [Conversion Functions](#conversion-functions)
@@ -124,6 +133,7 @@ This index provides comprehensive navigation to all MQL5 reference documentation
 - **[language_basics.md](language_basics.md)** - Comprehensive syntax guide with data types, operators, functions, OOP
 - **[runtime.md](runtime.md)** - MQL5 program execution, compilation, and lifecycle
 - **[mql5_programs.md](mql5_programs.md)** - Program types (EA, indicators, scripts, services) and behavior
+- **[predefined_variables.md](predefined_variables.md)** ⭐ **CRITICAL** - All predefined variables (_Symbol, _Period, _Point, _Digits, _LastError, _StopFlag, _UninitReason, _AppliedTo, _RandomSeed, _IsX64) with usage examples, performance considerations, and best practices
 
 ### Data Types
 
@@ -158,6 +168,8 @@ This index provides comprehensive navigation to all MQL5 reference documentation
 
 - **[preprocessor.md](preprocessor.md)** - Preprocessor directives (#define, #include, #property)
 - **[runtime.md](runtime.md)** - Runtime environment and program execution
+- **[namespace.md](namespace.md)** ⭐ **NEW** - Namespace definition, scope resolution operator (::), using declarations, and best practices
+- **[mql4_migration.md](mql4_migration.md)** ⭐ **NEW** - Complete MQL4 to MQL5 migration guide with syntax comparison and migration patterns
 
 ---
 
@@ -347,6 +359,10 @@ See individual functions above under Order Management.
 - **[canvas.md](canvas.md)** - Custom graphics and canvas
 - **[graphics.md](graphics.md)** - Scientific visualization
 
+### Testing & Optimization
+
+- **[optimization_frames.md](optimization_frames.md)** ⭐ **NEW** - Strategy tester optimization frames, inputs, and parameter optimization (FrameAdd, FrameFilter, FrameFirst, FrameInputs, FrameNext, FrameQuantum, FrameSize)
+
 ---
 
 ## Utilities
@@ -367,6 +383,7 @@ See individual functions above under Order Management.
 ### Common Functions
 
 - **[common_functions.md](common_functions.md)** - Essential utility functions (Alert, Comment, Print, MessageBox, GetMicrosecondCount, GetTickCount, GetTerminalInfo, GetLastError, ResetLastError, Sleep, PlaySound, SendNotification, SendFTP, SendMail, ResourceCreate, ResourceFree, ResourceRead)
+- **[global_variables.md](global_variables.md)** ⭐ **NEW** - Global variable functions for data sharing (GlobalVariableCheck, GlobalVariableDel, GlobalVariableTemp, GlobalVariableFlush, GlobalVariableGet, GlobalVariableName, GlobalVariableSet, GlobalVariableSetOnCondition, GlobalVariablesDeleteAll, GlobalVariablesFlush, GlobalVariablesTotal)
 - **[checkup.md](checkup.md)** - MQL5 program verification functions
 
 ---
@@ -397,9 +414,9 @@ See individual functions above under Order Management.
 
 ## Documentation Status
 
-### ✅ Completed (98+ files)
+### ✅ Completed (103+ files)
 
-#### Language Fundamentals (19 files)
+#### Language Fundamentals (23 files)
 1. basics.md
 2. language_basics.md
 3. runtime.md
@@ -419,6 +436,10 @@ See individual functions above under Order Management.
 17. matrix_and_vector_methods.md
 18. matrix_vector_methods.md
 19. preprocessor.md
+20. predefined_variables.md ⭐ **NEW P1** (Request, Tick, Indicator, Event variables)
+21. namespace.md ⭐ **NEW P1** (Namespace definition and scope resolution)
+22. mql4_migration.md ⭐ **NEW P2** (Complete MQL4 to MQL5 migration guide)
+23. global_variables.md ⭐ **NEW P2** (Global variable functions)
 
 #### Trading Functions (41 files)
 20. trading_functions.md
@@ -497,7 +518,7 @@ See individual functions above under Order Management.
 87. event_handling.md
 88. runtime.md
 
-#### Advanced Features (8 files)
+#### Advanced Features (9 files)
 89. mathematics.md
 90. matrix_and_vector_methods.md
 91. working_with_opencl.md
@@ -506,34 +527,39 @@ See individual functions above under Order Management.
 94. python_integration.md
 95. working_with_databases.md
 96. working_with_directx.md
+97. optimization_frames.md ⭐ **NEW P2** (Strategy tester optimization frames)
 
-#### Utilities (7 files)
-97. conversion_functions.md
-98. date_time.md
-99. file_operations.md
-100. common_functions.md ✨ **NEW** (Essential utility functions)
-101. checkup.md
+#### Utilities (8 files)
+98. conversion_functions.md
+99. date_time.md
+100. file_operations.md
+101. common_functions.md ✨ **NEW** (Essential utility functions)
+102. global_variables.md ⭐ **NEW P2** (Global variable functions)
+103. checkup.md
 
 #### Specialized Topics (5 files)
-102. custom_symbols.md
-103. economic_calendar.md
-104. trade_signals.md
-105. objects.md
+104. custom_symbols.md
+105. economic_calendar.md
+106. trade_signals.md
+107. objects.md
 
 ### 📊 Coverage Statistics
 
-- **Total Files:** 98+
+- **Total Files:** 103+
 - **Main Sections Covered:** 8
-- **Subsections Covered:** 40+
+- **Subsections Covered:** 41+
 - **Individual Function References:** 40+ (trading functions)
 - **Standard Library Classes:** 13 categories
-- **New Critical Files:** 3 (common_functions.md, object_functions.md, timeseries_functions.md)
+- **New Critical Files (P1):** 2 (predefined_variables.md, namespace.md)
+- **New Important Files (P2):** 3 (global_variables.md, optimization_frames.md, mql4_migration.md)
+- **Previously Added Files:** 3 (common_functions.md, object_functions.md, timeseries_functions.md)
 - **Completed Previously Incomplete Files:** 2 (array_functions.md, oop.md)
 - **Files with TOCs:** 12+
 - **Files with Standardized Frontmatter:** 15+
 
 ### ✨ Quality Improvements (February 2025)
 
+- **Priority 1 & 2 files completed** - All 5 critical and important documentation gaps now filled
 - **15+ files significantly enhanced** with improved structure, examples, and cross-references
 - **All files now have standardized frontmatter** with metadata, source URLs, and tags
 - **12+ files now include proper Table of Contents** for easy navigation
@@ -603,10 +629,10 @@ The following reports provide comprehensive analysis and planning for the MQL5 d
 - ✅ Standard Library: 88% coverage
 
 **Remaining Priorities:**
-1. **Critical** (2.5 hours): predefined_variables.md, global_variables.md, namespace.md
-2. **Important** (3.5 hours): optimization_frames.md, common_functions.md, mql4_migration.md
-3. **Enhancements** (3.5 hours): error_codes.md, chart_constants.md, object_constants.md, 3dgraphics.md, copencl.md
-4. **Cleanup** (3.5 hours): Consolidate duplicates, update INDEX, add cross-references
+1. ✅ **Critical** - COMPLETED! predefined_variables.md, namespace.md (Priority 1 done!)
+2. ✅ **Important** - COMPLETED! global_variables.md, optimization_frames.md, mql4_migration.md (Priority 2 done!)
+3. **Enhancements** (2.5 hours): error_codes.md ✅, chart_constants.md ✅, object_constants.md, 3dgraphics.md, copencl.md (2 of 5 complete!)
+4. **Cleanup** (3.5 hours): Consolidate duplicates, update cross-references
 
 ---
 

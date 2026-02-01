@@ -321,6 +321,160 @@ void TrackAccountGrowth() {
 }
 ```
 
+### Multi-Currency Account Analysis
+
+```mql5
+void AnalyzeAccountWithCurrencyConversion() {
+    string accountCurrency = AccountInfoString(ACCOUNT_CURRENCY);
+    double balance = AccountInfoDouble(ACCOUNT_BALANCE);
+    double equity = AccountInfoDouble(ACCOUNT_EQUITY);
+
+    Print("=== Account Summary ===");
+    Print("Account Currency: ", accountCurrency);
+    Print("Balance: ", balance, " ", accountCurrency);
+    Print("Equity: ", equity, " ", accountCurrency);
+
+    // Check profit/loss in different currencies
+    double profit = AccountInfoDouble(ACCOUNT_PROFIT);
+    Print("Floating P/L: ", profit, " ", accountCurrency);
+
+    // Calculate profit percentage
+    if(balance > 0) {
+        double profitPercent = (profit / balance) * 100.0;
+        Print("P/L Percentage: ", profitPercent, "%");
+    }
+}
+```
+
+### Performance Optimization Tips
+
+**1. Cache Account Values**
+```mql5
+// Store account data to avoid repeated calls
+struct AccountCache {
+    double balance;
+    double equity;
+    double margin;
+    double freeMargin;
+    double profit;
+    datetime lastUpdate;
+};
+
+AccountCache g_accountCache;
+
+void UpdateAccountCache() {
+    g_accountCache.balance = AccountInfoDouble(ACCOUNT_BALANCE);
+    g_accountCache.equity = AccountInfoDouble(ACCOUNT_EQUITY);
+    g_accountCache.margin = AccountInfoDouble(ACCOUNT_MARGIN);
+    g_accountCache.freeMargin = AccountInfoDouble(ACCOUNT_MARGIN_FREE);
+    g_accountCache.profit = AccountInfoDouble(ACCOUNT_PROFIT);
+    g_accountCache.lastUpdate = TimeCurrent();
+}
+
+// Update cache periodically, not every tick
+void OnTick() {
+    static datetime lastCacheUpdate = 0;
+
+    if(TimeCurrent() - lastCacheUpdate > 10) {  // Update every 10 seconds
+        UpdateAccountCache();
+        lastCacheUpdate = TimeCurrent();
+    }
+
+    // Use cached values for quick access
+    if(g_accountCache.freeMargin < 100) {
+        Print("Low margin warning!");
+    }
+}
+```
+
+**2. Efficient Margin Monitoring**
+```mql5
+// Track margin usage without excessive calls
+void MonitorMarginEfficiently() {
+    static double prevMarginLevel = 0;
+
+    double marginLevel = AccountInfoDouble(ACCOUNT_MARGIN_LEVEL);
+
+    // Only process on significant changes
+    if(MathAbs(marginLevel - prevMarginLevel) > 5.0) {
+        Print("Margin level changed: ", marginLevel, "%");
+        prevMarginLevel = marginLevel;
+
+        // Alert on critical levels
+        if(marginLevel > 0 && marginLevel < 120) {
+            Print("WARNING: Margin level critical!");
+        }
+    }
+}
+```
+
+### Error Handling for Account Data
+
+```mql5
+bool GetSafeAccountDouble(int prop, double &value, string propName = "") {
+    ResetLastError();
+    value = AccountInfoDouble(prop);
+
+    if(GetLastError() != 0) {
+        Print("Error getting account property ", propName, ": ", GetLastError());
+        return false;
+    }
+
+    return true;
+}
+
+bool ValidateAccountData() {
+    double balance, equity, margin;
+
+    if(!GetSafeAccountDouble(ACCOUNT_BALANCE, balance, "BALANCE")) return false;
+    if(!GetSafeAccountDouble(ACCOUNT_EQUITY, equity, "EQUITY")) return false;
+    if(!GetSafeAccountDouble(ACCOUNT_MARGIN, margin, "MARGIN")) return false;
+
+    // Validate data consistency
+    if(balance < 0) {
+        Print("Invalid balance: ", balance);
+        return false;
+    }
+
+    if(equity < 0) {
+        Print("Invalid equity: ", equity);
+        return false;
+    }
+
+    if(margin < 0) {
+        Print("Invalid margin: ", margin);
+        return false;
+    }
+
+    return true;
+}
+```
+
+### Data Caching Considerations
+
+Account information is cached by the terminal. Consider:
+
+```mql5
+// Account data refresh frequency
+void OnTick() {
+    // Account balance/equity update once per bar
+    static datetime lastBarTime = 0;
+    datetime currentBarTime = iTime(Symbol(), Period(), 0);
+
+    if(currentBarTime != lastBarTime) {
+        UpdateAccountSummary();
+        lastBarTime = currentBarTime;
+    }
+
+    // Margin level needs more frequent updates
+    static datetime lastMarginCheck = 0;
+    if(TimeCurrent() - lastMarginCheck > 5) {  // Every 5 seconds
+        CheckMarginLevel();
+        lastMarginCheck = TimeCurrent();
+    }
+}
+```
+
 ---
 
 ## Best Practices
@@ -385,13 +539,84 @@ double CalculateLotSize(double riskPercent, double stopLossPips) {
 }
 ```
 
+### 6. Account Type Detection
+
+```mql5
+void DisplayAccountType() {
+    ENUM_ACCOUNT_TRADE_MODE tradeMode = (ENUM_ACCOUNT_TRADE_MODE)AccountInfoInteger(ACCOUNT_TRADE_MODE);
+    string accountType = "";
+
+    switch(tradeMode) {
+        case ACCOUNT_TRADE_MODE_DEMO:
+            accountType = "DEMO";
+            break;
+        case ACCOUNT_TRADE_MODE_REAL:
+            accountType = "REAL";
+            break;
+        case ACCOUNT_TRADE_MODE_CONTEST:
+            accountType = "CONTEST";
+            break;
+    }
+
+    Print("Account Type: ", accountType);
+    Print("Account Number: ", AccountInfoInteger(ACCOUNT_LOGIN));
+    Print("Company: ", AccountInfoString(ACCOUNT_COMPANY));
+}
+```
+
 ---
+
+## Cross-References to Related Functions
+
+### Market Information
+Combine account data with symbol data:
+
+```mql5
+// Calculate position size based on account and symbol
+double CalculatePositionSize(string symbol, double riskPercent, double slPips) {
+    double balance = AccountInfoDouble(ACCOUNT_BALANCE);
+    double riskAmount = balance * (riskPercent / 100.0);
+
+    double tickValue = SymbolInfoDouble(symbol, SYMBOL_TRADE_TICK_VALUE);
+    double tickSize = SymbolInfoDouble(symbol, SYMBOL_TRADE_TICK_SIZE);
+
+    double pipValue = tickValue * (SymbolInfoDouble(symbol, SYMBOL_POINT) / tickSize);
+
+    double lotSize = riskAmount / (slPips * pipValue);
+
+    return NormalizeDouble(lotSize, 2);
+}
+```
+
+See: [Market Information](market_info.md)
+
+### Trading Functions
+Account data influences trade execution:
+
+```mql5
+void OpenTradeWithRiskCheck() {
+    // Check margin before trading
+    double freeMargin = AccountInfoDouble(ACCOUNT_MARGIN_FREE);
+    double requiredMargin = OrderCalcMargin(ORDER_TYPE_BUY, _Symbol, 0.1, ...);
+
+    if(freeMargin < requiredMargin) {
+        Print("Insufficient margin");
+        return;
+    }
+
+    // Proceed with trade...
+}
+```
+
+See: [Trading Functions](trading_functions.md)
 
 ## See Also
 
 - [Market Information](market_info.md) - Symbol properties and market data
+- [Account Information (Reference)](account_information.md) - Quick reference
 - [Trading Functions](trading_functions.md) - Trading operations and order management
 - [TerminalInfoInteger](checkup.md#terminalinfointeger) - Terminal properties
 - [Trading Constants](trading_constants.md) - Account-related constants
+- [Timeseries Functions](timeseries_functions.md) - Historical data access
 
 **Official Documentation:** [MQL5 Account Information](https://www.mql5.com/en/docs/account)

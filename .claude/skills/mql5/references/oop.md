@@ -1152,6 +1152,465 @@ void OnStart()
 
 ---
 
+## Design Patterns
+
+### Singleton Pattern
+
+Ensure only one instance of a class exists:
+
+```mql5
+class CTradeManager
+{
+private:
+    static CTradeManager* s_instance;
+    bool m_is_active;
+
+    // Private constructor
+    CTradeManager() { m_is_active = false; }
+
+public:
+    // Delete copy operations
+    CTradeManager(const CTradeManager&) = delete;
+    void operator=(const CTradeManager&) = delete;
+
+    // Get singleton instance
+    static CTradeManager* GetInstance()
+    {
+        if(s_instance == NULL)
+            s_instance = new CTradeManager();
+        return s_instance;
+    }
+
+    void Activate() { m_is_active = true; }
+    bool IsActive() { return m_is_active; }
+};
+
+// Initialize static member
+CTradeManager* CTradeManager::s_instance = NULL;
+
+void OnStart()
+{
+    CTradeManager* tm1 = CTradeManager::GetInstance();
+    CTradeManager* tm2 = CTradeManager::GetInstance();
+
+    // tm1 and tm2 point to the same instance
+    Print("Same instance: ", (tm1 == tm2));  // true
+}
+```
+
+### Factory Pattern
+
+Create objects without specifying exact class:
+
+```mql5
+// Abstract product
+interface IIndicator
+{
+    double Calculate();
+    void Update();
+};
+
+// Concrete products
+class CMAIndicator : public IIndicator
+{
+private:
+    int m_handle;
+
+public:
+    CMAIndicator() { m_handle = iMA(Symbol(), Period(), 14, 0, MODE_SMA, PRICE_CLOSE); }
+
+    double Calculate() override
+    {
+        double buffer[];
+        CopyBuffer(m_handle, 0, 0, 1, buffer);
+        return buffer[0];
+    }
+
+    void Update() override { /* Update logic */ }
+};
+
+// Factory
+class CIndicatorFactory
+{
+public:
+    static IIndicator* CreateIndicator(string type)
+    {
+        if(type == "MA")
+            return new CMAIndicator();
+        // Add more types here
+
+        return NULL;
+    }
+};
+
+void OnStart()
+{
+    IIndicator* ind = CIndicatorFactory.CreateIndicator("MA");
+    if(ind != NULL)
+    {
+        Print("MA Value: ", ind.Calculate());
+        delete ind;
+    }
+}
+```
+
+### Observer Pattern
+
+Subscribe to notifications:
+
+```mql5
+// Observer interface
+interface IObserver
+{
+    void Update(double price);
+};
+
+// Subject
+class CPriceFeed
+{
+private:
+    IObserver* m_observers[];
+    double     m_current_price;
+
+public:
+    CPriceFeed() { m_current_price = 0; }
+
+    void Attach(IObserver* observer)
+    {
+        int size = ArraySize(m_observers);
+        ArrayResize(m_observers, size + 1);
+        m_observers[size] = observer;
+    }
+
+    void Notify()
+    {
+        for(int i = 0; i < ArraySize(m_observers); i++)
+        {
+            m_observers[i].Update(m_current_price);
+        }
+    }
+
+    void SetPrice(double price)
+    {
+        m_current_price = price;
+        Notify();
+    }
+};
+
+// Concrete observer
+class CTradingBot : public IObserver
+{
+private:
+    string m_name;
+
+public:
+    CTradingBot(string name) : m_name(name) {}
+
+    void Update(double price) override
+    {
+        Print(m_name, " received price update: ", price);
+    }
+};
+
+void OnStart()
+{
+    CPriceFeed feed;
+    CTradingBot* bot1 = new CTradingBot("Bot1");
+    CTradingBot* bot2 = new CTradingBot("Bot2");
+
+    feed.Attach(bot1);
+    feed.Attach(bot2);
+
+    feed.SetPrice(1.1000);  // Both bots notified
+
+    delete bot1;
+    delete bot2;
+}
+```
+
+---
+
+## Common Pitfalls and Solutions
+
+### Pitfall 1: Object Slicing
+
+```mql5
+// WRONG: Object slices when passed by value
+void ProcessObject(CBase base_obj)  // Slices derived part!
+{
+    base_obj.VirtualMethod();  // Calls CBase version, not derived!
+}
+
+// CORRECT: Pass by reference
+void ProcessObject(CBase& base_obj)  // Preserves derived type
+{
+    base_obj.VirtualMethod();  // Calls correct derived version
+}
+
+void OnStart()
+{
+    CDerived derived_obj;
+    ProcessObject(derived_obj);
+}
+```
+
+### Pitfall 2: Forgetting Virtual Destructor
+
+```mql5
+// WRONG: No virtual destructor
+class CBase
+{
+public:
+    ~CBase() { Print("Base destructor"); }
+};
+
+class CDerived : public CBase
+{
+private:
+    double* m_data;
+
+public:
+    CDerived() { m_data = new double[100]; }
+    ~CDerived() { delete[] m_data; Print("Derived destructor"); }
+};
+
+void OnStart()
+{
+    CBase* obj = new CDerived();
+    delete obj;  // Only CBase destructor called! Memory leak!
+}
+
+// CORRECT: Always use virtual destructor for polymorphic classes
+class CBase
+{
+public:
+    virtual ~CBase() { Print("Base destructor"); }  // Virtual!
+};
+```
+
+### Pitfall 3: Circular Dependencies
+
+```mql5
+// WRONG: Two classes including each other
+// FileA.mqh
+#include "FileB.mqh"
+class ClassA { ClassB* m_b; };
+
+// FileB.mqh
+#include "FileA.mqh"
+class ClassB { ClassA* m_a; };  // Compilation error!
+
+// CORRECT: Use forward declarations
+// FileA.mqh
+class ClassB;  // Forward declaration
+class ClassA { ClassB* m_b; };
+
+// FileB.mqh
+class ClassA;  // Forward declaration
+class ClassB { ClassA* m_a; };
+```
+
+### Pitfall 4: Improper Initialization Order
+
+```mql5
+// WRONG: Members initialized in declaration order, not list order
+class CWrong
+{
+private:
+    int m_b;
+    int m_a;
+
+public:
+    CWrong() : m_b(10), m_a(m_b)  // m_a initialized first with uninitialized m_b!
+    {
+        // m_b is still uninitialized when m_a uses it!
+    }
+};
+
+// CORRECT: Order members by size and dependency
+class CCorrect
+{
+private:
+    int m_a;  // Declare first, no dependencies
+    int m_b;  // Declare second
+
+public:
+    CCorrect() : m_a(10), m_b(m_a)  // Correct order
+    {
+    }
+};
+```
+
+### Pitfall 5: Returning References to Locals
+
+```mql5
+// WRONG: Returns reference to destroyed local variable
+int& GetBadValue()
+{
+    int local = 42;
+    return local;  // Undefined behavior - local destroyed!
+}
+
+// CORRECT: Return by value or use member/static
+int GetGoodValue()
+{
+    int local = 42;
+    return local;  // Returns copy
+}
+
+// Or return reference to member
+class CHolder
+{
+private:
+    int m_value;
+
+public:
+    int& GetValue() { return m_value; }  // Safe - member persists
+};
+```
+
+---
+
+## Migration Notes from MQL4
+
+### Key Differences
+
+| Feature | MQL4 | MQL5 |
+|---------|------|------|
+| Classes | No native support | Full OOP with classes |
+| Structures | POD only | Can have methods |
+| String handling | Limited | Advanced string class |
+| Function overloading | No | Yes |
+| Default parameters | No | Yes |
+| `this` pointer | No | Yes |
+
+### Converting MQL4 Code
+
+**Before (MQL4):**
+
+```mql4
+// Structures can only hold data
+struct TradeInfo {
+    double lots;
+    double stoploss;
+    double takeprofit;
+};
+
+TradeInfo trade;
+trade.lots = 0.1;
+```
+
+**After (MQL5):**
+
+```mql5
+// Classes can encapsulate data and behavior
+class CTradeInfo
+{
+private:
+    double m_lots;
+    double m_stoploss;
+    double m_takeprofit;
+
+public:
+    CTradeInfo() : m_lots(0.1), m_stoploss(0), m_takeprofit(0) {}
+
+    void SetLots(double lots) { m_lots = lots; }
+    double GetLots() { return m_lots; }
+
+    // Add validation
+    bool Validate()
+    {
+        return (m_lots > 0 && m_stoploss > 0);
+    }
+};
+
+CTradeInfo trade;
+trade.SetLots(0.1);
+if(trade.Validate()) { /* ... */ }
+```
+
+---
+
+## Performance Considerations
+
+### Virtual Function Overhead
+
+```mql5
+// Virtual functions have slight overhead
+class CVirtualBase
+{
+public:
+    virtual void Process() { /* ... */ }
+};
+
+// Use non-virtual when polymorphism not needed
+class CFastClass
+{
+public:
+    void Process() { /* No vtable lookup */ }
+};
+```
+
+### Memory Pool Pattern
+
+```mql5
+// Pre-allocate objects to reduce new/delete overhead
+class CObjectPool
+{
+private:
+    CMyClass* m_pool[];
+    int       m_next_free;
+
+public:
+    CObjectPool(int size)
+    {
+        ArrayResize(m_pool, size);
+        for(int i = 0; i < size; i++)
+            m_pool[i] = new CMyClass();
+        m_next_free = 0;
+    }
+
+    CMyClass* Acquire()
+    {
+        if(m_next_free >= ArraySize(m_pool))
+            return NULL;
+        return m_pool[m_next_free++];
+    }
+
+    void Release(CMyClass* obj)
+    {
+        // Return to pool instead of deleting
+        // Implement pool management logic
+    }
+
+    ~CObjectPool()
+    {
+        for(int i = 0; i < ArraySize(m_pool); i++)
+            delete m_pool[i];
+    }
+};
+```
+
+### Inline Methods
+
+```mql5
+// Simple methods defined in class are automatically inlined
+class CFastMath
+{
+public:
+    // Inlined - no function call overhead
+    double Add(double a, double b) { return a + b; }
+
+    // Complex method - better defined outside
+    void ComplexOperation();
+
+    // Or use 'inline' keyword
+    inline double Multiply(double a, double b) { return a * b; }
+};
+```
+
+---
+
 ## Best Practices
 
 ### Design Principles

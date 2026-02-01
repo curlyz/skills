@@ -156,8 +156,280 @@ int lowestBar = iLowest(Symbol(), Period(), MODE_LOW, 20, 0);
 double lowestLow = iLow(Symbol(), Period(), lowestBar);
 ```
 
+## Data Caching Considerations
+
+### Terminal Data Caching
+
+The terminal caches timeseries data. Understanding cache behavior is crucial:
+
+```mql5
+// Force data synchronization
+void EnsureDataSynchronized(string symbol, ENUM_TIMEFRAMES timeframe) {
+    bool synced = SeriesInfoInteger(symbol, timeframe, SERIES_SYNCHRONIZED);
+
+    if(!synced) {
+        Print("Data not synchronized, waiting...");
+        int attempts = 0;
+        while(!synced && attempts < 10) {
+            Sleep(100);
+            synced = SeriesInfoInteger(symbol, timeframe, SERIES_SYNCHRONIZED);
+            attempts++;
+        }
+    }
+}
+```
+
+### Cached vs Real-Time Data
+
+```mql5
+// Check last bar time to verify data freshness
+void CheckDataFreshness() {
+    datetime lastBarTime = (datetime)SeriesInfoInteger(Symbol(), Period(), SERIES_LASTBAR_DATE);
+    datetime currentTime = TimeCurrent();
+
+    long timeDiff = currentTime - lastBarTime;
+
+    if(timeDiff > PeriodSeconds(Period()) * 2) {
+        Print("Warning: Data may be stale. Last bar: ", TimeToString(lastBarTime));
+    }
+}
+```
+
+## Multi-Timeframe Examples
+
+### Access Multiple Timeframes
+
+```mql5
+void AnalyzeMultipleTimeframes() {
+    // Current timeframe data
+    double h1Close = iClose(Symbol(), PERIOD_H1, 0);
+
+    // Daily data
+    double d1Close = iClose(Symbol(), PERIOD_D1, 0);
+
+    // Weekly data
+    double w1High = iHigh(Symbol(), PERIOD_W1, 0);
+
+    // Trend confirmation across timeframes
+    bool uptrendH1 = h1Close > iMA(Symbol(), PERIOD_H1, 20, 0, MODE_SMA, PRICE_CLOSE, 0);
+    bool uptrendD1 = d1Close > iMA(Symbol(), PERIOD_D1, 50, 0, MODE_SMA, PRICE_CLOSE, 0);
+
+    if(uptrendH1 && uptrendD1) {
+        Print("Strong uptrend confirmed on H1 and D1");
+    }
+}
+```
+
+### Multi-Timeframe Trend Analysis
+
+```mql5
+enum TrendDirection {
+    TREND_UP,
+    TREND_DOWN,
+    TREND_SIDEWAYS
+};
+
+TrendDirection GetTrend(ENUM_TIMEFRAMES tf) {
+    double fastMA = iMA(Symbol(), tf, 10, 0, MODE_SMA, PRICE_CLOSE, 0);
+    double slowMA = iMA(Symbol(), tf, 20, 0, MODE_SMA, PRICE_CLOSE, 0);
+
+    if(fastMA > slowMA) return TREND_UP;
+    if(fastMA < slowMA) return TREND_DOWN;
+    return TREND_SIDEWAYS;
+}
+
+void MultiTrendAnalysis() {
+    TrendDirection h1Trend = GetTrend(PERIOD_H1);
+    TrendDirection h4Trend = GetTrend(PERIOD_H4);
+    TrendDirection d1Trend = GetTrend(PERIOD_D1);
+
+    if(h1Trend == TREND_UP && h4Trend == TREND_UP && d1Trend == TREND_UP) {
+        Print("Strong uptrend across all timeframes");
+    }
+}
+```
+
+## Performance Optimization Tips
+
+### 1. Use Static Arrays for Frequent Access
+
+```mql5
+// In OnTick() or OnCalculate(), use static arrays
+void OnTick() {
+    static MqlRates rates[100];  // Allocated once
+    static bool initialized = false;
+
+    if(!initialized) {
+        ArraySetAsSeries(rates, true);
+        initialized = true;
+    }
+
+    // Copy without reallocation overhead
+    CopyRates(Symbol(), Period(), 0, 100, rates);
+
+    // Use rates...
+}
+```
+
+### 2. Batch Data Requests
+
+```mql5
+// GOOD - Single request for all OHLCV
+MqlRates rates[];
+CopyRates(Symbol(), Period(), 0, 100, rates);
+
+// BAD - Multiple requests
+double opens[], highs[], lows[], closes[];
+CopyOpen(Symbol(), Period(), 0, 100, opens);
+CopyHigh(Symbol(), Period(), 0, 100, highs);
+CopyLow(Symbol(), Period(), 0, 100, lows);
+CopyClose(Symbol(), Period(), 0, 100, closes);
+```
+
+### 3. Check Data Availability First
+
+```mql5
+void SafeDataAccess() {
+    int requiredBars = 100;
+
+    // Check availability first
+    int availableBars = Bars(Symbol(), Period());
+    if(availableBars < requiredBars) {
+        Print("Not enough bars: ", availableBars, " < ", requiredBars);
+        return;
+    }
+
+    // Now safe to copy
+    MqlRates rates[];
+    CopyRates(Symbol(), Period(), 0, requiredBars, rates);
+}
+```
+
+## Error Handling for Missing Data
+
+### Robust Data Copying
+
+```mql5
+bool SafeCopyRates(string symbol, ENUM_TIMEFRAMES timeframe, int count, MqlRates &rates[]) {
+    ResetLastError();
+
+    // Check data availability
+    int available = Bars(symbol, timeframe);
+    if(available < count) {
+        Print("Not enough bars. Required: ", count, " Available: ", available);
+        count = available;  // Adjust to available
+    }
+
+    // Check synchronization
+    bool synced = (bool)SeriesInfoInteger(symbol, timeframe, SERIES_SYNCHRONIZED);
+    if(!synced) {
+        Print("Warning: Data may not be synchronized");
+    }
+
+    // Attempt copy
+    int copied = CopyRates(symbol, timeframe, 0, count, rates);
+
+    if(copied <= 0) {
+        int error = GetLastError();
+        Print("Failed to copy rates. Error: ", error);
+        return false;
+    }
+
+    if(copied < count) {
+        Print("Warning: Copied ", copied, " bars instead of ", count);
+    }
+
+    return true;
+}
+```
+
+### Handle Partial Data
+
+```mql5
+void ProcessDataWithErrorHandling() {
+    MqlRates rates[];
+    ArraySetAsSeries(rates, true);
+
+    int requested = 100;
+    int copied = CopyRates(Symbol(), Period(), 0, requested, rates);
+
+    if(copied <= 0) {
+        Print("Error: ", GetLastError());
+        return;
+    }
+
+    if(copied < requested) {
+        Print("Warning: Only ", copied, " bars available");
+    }
+
+    // Process available data
+    for(int i = 0; i < copied; i++) {
+        // Safe access to rates[i]
+    }
+}
+```
+
+## Cross-References to Indicator Functions
+
+### Using Timeseries with Indicators
+
+```mql5
+// Combine price data with indicator values
+void PriceWithIndicator() {
+    // Get price data
+    MqlRates rates[];
+    CopyRates(Symbol(), Period(), 0, 100, rates);
+
+    // Get indicator data
+    int maHandle = iMA(Symbol(), Period(), 20, 0, MODE_SMA, PRICE_CLOSE);
+    double maBuffer[];
+    CopyBuffer(maHandle, 0, 0, 100, maBuffer);
+
+    // Analyze relationship
+    for(int i = 0; i < 100; i++) {
+        if(rates[i].close > maBuffer[i]) {
+            // Price above MA
+        }
+    }
+
+    IndicatorRelease(maHandle);
+}
+```
+
+### Indicator Buffer Access Patterns
+
+```mql5
+// Multi-buffer indicator (MACD, etc.)
+void MultiBufferIndicator() {
+    int macdHandle = iMACD(Symbol(), Period(), 12, 26, 9, PRICE_CLOSE);
+
+    double mainBuffer[];
+    double signalBuffer[];
+
+    ArraySetAsSeries(mainBuffer, true);
+    ArraySetAsSeries(signalBuffer, true);
+
+    // Copy main buffer (index 0)
+    CopyBuffer(macdHandle, 0, 0, 100, mainBuffer);
+
+    // Copy signal buffer (index 1)
+    CopyBuffer(macdHandle, 1, 0, 100, signalBuffer);
+
+    // Detect crossover
+    if(mainBuffer[1] < signalBuffer[1] && mainBuffer[0] > signalBuffer[0]) {
+        Print("Bullish MACD crossover");
+    }
+
+    IndicatorRelease(macdHandle);
+}
+```
+
 ## See Also
 
-- [MQL5 Reference - Timeseries and Indicators Access](https://www.mql5.com/en/docs/series)
-- [Array Functions - ArraySetAsSeries](https://www.mql5.com/en/docs/array/arrayfunctions)
-- [Technical Indicators](https://www.mql5.com/en/docs/indicators)
+- [Timeseries Functions (Comprehensive)](timeseries_functions.md) - Complete function reference with examples
+- [Market Information](market_info.md) - Current market data
+- [Account Information](account_info.md) - Account status
+- [Technical Indicators](technical_indicators.md) - Built-in indicator functions
+- [Array Functions](https://www.mql5.com/en/docs/array/arrayfunctions) - ArraySetAsSeries and array operations
+
+**Official Documentation:** [MQL5 Timeseries and Indicators Access](https://www.mql5.com/en/docs/series)

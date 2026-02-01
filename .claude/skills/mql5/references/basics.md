@@ -308,6 +308,317 @@ public:
 };
 ```
 
+## Advanced Concepts
+
+### Enumerations
+
+```mql5
+enum ENUM_TRADE_STATE
+{
+    TRADE_IDLE,
+    TRADE_OPEN,
+    TRADE_CLOSE,
+    TRADE_ERROR
+};
+
+ENUM_TRADE_STATE state = TRADE_OPEN;
+
+if(state == TRADE_OPEN) {
+    // Trading logic
+}
+```
+
+### Structures with Methods
+
+```mql5
+struct MqlTradeRequest
+{
+    ENUM_TRADE_REQUEST_TYPE action;
+    ulong                 magic;
+    ulong                 order;
+    double                volume;
+    double                price;
+    double                sl;
+    double                tp;
+    string                comment;
+
+    // Method to validate request
+    bool IsValid()
+    {
+        return (volume > 0 && price > 0);
+    }
+};
+
+MqlTradeRequest request;
+request.action = TRADE_ACTION_DEAL;
+request.volume = 0.1;
+request.price = SymbolInfoDouble(Symbol(), SYMBOL_ASK);
+
+if(request.IsValid()) {
+    // Send order
+}
+```
+
+### Type Casting and Conversions
+
+```mql5
+// Implicit casting
+double price = 1.2345;
+int intPrice = price;  // Implicit - may lose precision
+
+// Explicit casting
+int intPrice = (int)price;  // Explicit - truncates
+
+// Safe string to number conversion
+string str = "123.45";
+double num;
+if(StringToDouble(str, num)) {
+    Print("Converted: ", num);
+} else {
+    Print("Invalid number");
+}
+
+// Number to string
+string priceStr = DoubleToString(price, 2);
+```
+
+### Complex Expressions and Operator Precedence
+
+```mql5
+// Operator precedence (highest to lowest):
+// 1. () [] ++ -- ~ !
+// 2. * / %
+// 3. + -
+// 4. << >>
+// 5. < <= > >=
+// 6. == !=
+// 7. &
+// 8. ^
+// 9. |
+// 10. &&
+// 11. ||
+// 12. = += -= *= /= %=
+
+// Use parentheses for clarity
+double result = (a + b) * (c - d);  // Clear
+double result = a + b * c - d;      // Confusing - use parentheses
+```
+
+---
+
+## Common Pitfalls and Solutions
+
+### Pitfall 1: Integer Division
+
+```mql5
+// WRONG: Integer division truncates
+int a = 5, b = 2;
+double result = a / b;  // result = 2.0, not 2.5!
+
+// CORRECT: Cast to double first
+double result = (double)a / b;  // result = 2.5
+```
+
+### Pitfall 2: Array Index Out of Bounds
+
+```mql5
+// WRONG: No bounds checking
+int arr[5];
+arr[5] = 10;  // Out of bounds! Index 0-4 only
+
+// CORRECT: Check array size
+if(index >= 0 && index < ArraySize(arr)) {
+    arr[index] = 10;
+}
+```
+
+### Pitfall 3: String Comparison
+
+```mql5
+// WRONG: Comparing string objects with ==
+string s1 = "hello";
+string s2 = "hello";
+if(s1 == s2) {  // This works, but may have issues with memory
+
+// BETTER: Use StringCompare
+if(StringCompare(s1, s2) == 0) {
+    // Strings are equal
+}
+
+// Or use case-insensitive compare
+if(StringCompare(s1, s2, false) == 0) {
+    // Strings are equal (case-insensitive)
+}
+```
+
+### Pitfall 4: Floating Point Comparison
+
+```mql5
+// WRONG: Direct comparison of doubles
+double a = 0.1 + 0.2;  // May be 0.30000000000000004
+double b = 0.3;
+if(a == b) {  // May be false!
+
+// CORRECT: Use tolerance
+if(MathAbs(a - b) < DBL_EPSILON) {
+    // Considered equal
+}
+
+// Or use normalized comparison
+bool DoubleEquals(double a, double b, double epsilon = 1e-10)
+{
+    return MathAbs(a - b) < epsilon;
+}
+```
+
+### Pitfall 5: Uninitialized Variables
+
+```mql5
+// WRONG: Using uninitialized variables
+int value;
+if(value > 10) {  // Undefined behavior!
+
+// CORRECT: Always initialize
+int value = 0;
+if(value > 10) {
+```
+
+---
+
+## Performance Considerations
+
+### Optimization Tips
+
+1. **Use appropriate data types**:
+   ```mql5
+   // Use int instead of double when precision not needed
+   int count = 100;        // Faster
+   double count = 100.0;   // Slower
+   ```
+
+2. **Minimize function calls in loops**:
+   ```mql5
+   // SLOWER: Function called every iteration
+   for(int i = 0; i < ArraySize(arr); i++) {
+       // process
+   }
+
+   // FASTER: Cache array size
+   int size = ArraySize(arr);
+   for(int i = 0; i < size; i++) {
+       // process
+   }
+   ```
+
+3. **Use const references for large objects**:
+   ```mql5
+   // Avoids copying large strings/arrays
+   void ProcessData(const string& data) {
+       // Process data
+   }
+   ```
+
+4. **Pre-increment vs post-increment**:
+   ```mql5
+   // FASTER: Pre-increment
+   for(int i = 0; i < 10; ++i) {
+       // No temporary variable created
+   }
+
+   // SLOWER: Post-increment
+   for(int i = 0; i < 10; i++) {
+       // Creates temporary variable
+   }
+   ```
+
+---
+
+## MQL4 to MQL5 Migration
+
+### Key Syntax Changes
+
+| Feature | MQL4 | MQL5 |
+|---------|------|------|
+| Array declaration | `int arr[10]` | `int arr[10];` |
+| String declaration | `string s = "text"` | `string s = "text";` |
+| Function definition | `int func() { }` | `int func() { }` |
+| NULL | `NULL` | `NULL` (same) |
+| Comments | `//` or `/* */` | `//` or `/* */` (same) |
+
+### Example: Converting MQL4 Code
+
+**Before (MQL4):**
+```mql4
+int start() {
+    double bid = MarketInfo(Symbol(), MODE_BID);
+    if(bid > 1.0) {
+        OrderSend(Symbol(), OP_BUY, 0.1, Ask, 3, 0, 0);
+    }
+    return(0);
+}
+```
+
+**After (MQL5):**
+```mql5
+void OnTick() {
+    double bid = SymbolInfoDouble(Symbol(), SYMBOL_BID);
+    MqlTradeRequest request = {};
+    MqlTradeResult result = {};
+
+    if(bid > 1.0) {
+        request.action = TRADE_ACTION_DEAL;
+        request.symbol = Symbol();
+        request.volume = 0.1;
+        request.type = ORDER_TYPE_BUY;
+        request.price = SymbolInfoDouble(Symbol(), SYMBOL_ASK);
+
+        if(!OrderSend(request, result)) {
+            Print("Error: ", GetLastError());
+        }
+    }
+}
+```
+
+---
+
+## Debugging Techniques
+
+### Print Statements
+
+```mql5
+void OnTick()
+{
+    double price = SymbolInfoDouble(Symbol(), SYMBOL_BID);
+
+    #ifdef DEBUG_MODE
+        Print("Tick received: ", price);
+        Print("Time: ", TimeToString(TimeCurrent()));
+    #endif
+}
+```
+
+### Error Handling
+
+```mql5
+bool SafeOperation()
+{
+    int handle = FileOpen("data.bin", FILE_READ);
+
+    if(handle == INVALID_HANDLE)
+    {
+        Print("Error opening file: ", GetLastError());
+        Print("Error code: ", _LastError);
+        return false;
+    }
+
+    // Perform operations
+    FileClose(handle);
+    return true;
+}
+```
+
+---
+
 ## Best Practices
 
 ### Variable Naming
@@ -353,6 +664,47 @@ void OnDeinit(const int reason) {
         IndicatorRelease(handle);
 }
 ```
+
+### Code Organization
+
+```mql5
+// 1. Include files
+#include <Trade/Trade.mqh>
+
+// 2. Input parameters
+input int InpPeriod = 14;
+input double InpLotSize = 0.1;
+
+// 3. Global variables
+int g_indicatorHandle;
+CTrade g_trade;
+
+// 4. Event handlers
+int OnInit()
+{
+    // Initialization
+    return INIT_SUCCEEDED;
+}
+
+void OnDeinit(const int reason)
+{
+    // Cleanup
+}
+
+void OnTick()
+{
+    // Main logic
+}
+
+// 5. Helper functions
+double CalculateIndicator()
+{
+    // Helper function
+    return 0.0;
+}
+```
+
+---
 
 ## See Also
 

@@ -231,6 +231,29 @@ if(depth > 0) {
 
 ## Practical Examples
 
+### Data Caching and Refresh
+
+Market data is cached by the terminal. Understand refresh behavior:
+
+```mql5
+// Force refresh of symbol data
+void RefreshSymbolData(string symbolName) {
+    // Select symbol to ensure data is current
+    SymbolSelect(symbolName, true);
+
+    // Check synchronization
+    int attempts = 0;
+    while(!SymbolIsSynchronized(symbolName) && attempts < 10) {
+        Sleep(100);
+        attempts++;
+    }
+
+    if(attempts >= 10) {
+        Print("Warning: ", symbolName, " data may not be synchronized");
+    }
+}
+```
+
 ### Check Symbol Availability and Properties
 ```mql5
 bool CheckSymbol(string symbolName) {
@@ -303,11 +326,157 @@ bool IsTradingAllowed(string symbolName) {
 }
 ```
 
+### Multi-Timeframe Symbol Analysis
+
+```mql5
+void AnalyzeSymbolAcrossTimeframes(string symbolName) {
+    ENUM_TIMEFRAMES timeframes[] = {
+        PERIOD_M1, PERIOD_M5, PERIOD_M15, PERIOD_H1,
+        PERIOD_H4, PERIOD_D1, PERIOD_W1
+    };
+
+    Print("=== Multi-Timeframe Analysis for ", symbolName, " ===");
+
+    for(int i = 0; i < ArraySize(timeframes); i++) {
+        // Get bid price for each timeframe
+        double bid = SymbolInfoDouble(symbolName, SYMBOL_BID);
+        int digits = (int)SymbolInfoInteger(symbolName, SYMBOL_DIGITS);
+        int spread = (int)SymbolInfoInteger(symbolName, SYMBOL_SPREAD);
+
+        Print(GetTimeframeName(timeframes[i]),
+              " | Bid: ", DoubleToString(bid, digits),
+              " | Spread: ", spread);
+    }
+}
+
+string GetTimeframeName(ENUM_TIMEFRAMES tf) {
+    switch(tf) {
+        case PERIOD_M1: return "M1";
+        case PERIOD_M5: return "M5";
+        case PERIOD_M15: return "M15";
+        case PERIOD_H1: return "H1";
+        case PERIOD_H4: return "H4";
+        case PERIOD_D1: return "D1";
+        case PERIOD_W1: return "W1";
+        default: return "Unknown";
+    }
+}
+```
+
+### Performance Optimization Tips
+
+**1. Cache Symbol Properties**
+```mql5
+// Store frequently accessed properties
+struct SymbolCache {
+    int digits;
+    double point;
+    double pip;
+    int stopsLevel;
+};
+
+SymbolCache g_symbolCache;
+
+void InitSymbolCache(string symbolName) {
+    g_symbolCache.digits = (int)SymbolInfoInteger(symbolName, SYMBOL_DIGITS);
+    g_symbolCache.point = SymbolInfoDouble(symbolName, SYMBOL_POINT);
+    g_symbolCache.pip = g_symbolCache.point * 10;
+    g_symbolCache.stopsLevel = (int)SymbolInfoInteger(symbolName, SYMBOL_TRADE_STOPS_LEVEL);
+}
+```
+
+**2. Batch Symbol Operations**
+```mql5
+// Process multiple symbols efficiently
+void ScanMarketWatch() {
+    int total = SymbolsTotal(true);
+
+    for(int i = 0; i < total; i++) {
+        string symbol = SymbolName(i, true);
+
+        // Quick filters before detailed analysis
+        if(!SymbolInfoInteger(symbol, SYMBOL_VISIBLE)) continue;
+        if((ENUM_SYMBOL_TRADE_MODE)SymbolInfoInteger(symbol, SYMBOL_TRADE_MODE) == SYMBOL_TRADE_MODE_DISABLED) continue;
+
+        // Perform analysis...
+        AnalyzeSymbol(symbol);
+    }
+}
+```
+
+### Error Handling for Missing Data
+
+```mql5
+bool GetSafeSymbolDouble(string symbol, int prop, double &value) {
+    value = SymbolInfoDouble(symbol, prop);
+
+    if(value == 0 && GetLastError() != 0) {
+        Print("Error getting symbol double property: ", GetLastError());
+        ResetLastError();
+        return false;
+    }
+
+    return true;
+}
+
+bool GetSafeSymbolInteger(string symbol, int prop, long &value) {
+    value = SymbolInfoInteger(symbol, prop);
+
+    if(value == 0 && GetLastError() != 0) {
+        Print("Error getting symbol integer property: ", GetLastError());
+        ResetLastError();
+        return false;
+    }
+
+    return true;
+}
+```
+
+## Cross-References to Related Functions
+
+### Indicator Functions
+When working with market data, you often need indicators:
+
+```mql5
+// Combine market data with indicators
+double currentPrice = SymbolInfoDouble(Symbol(), SYMBOL_BID);
+int maHandle = iMA(Symbol(), Period(), 20, 0, MODE_SMA, PRICE_CLOSE);
+double maBuffer[];
+CopyBuffer(maHandle, 0, 0, 1, maBuffer);
+
+// Compare current price to MA
+if(currentPrice > maBuffer[0]) {
+    Print("Price above MA");
+}
+```
+
+See: [Technical Indicators](technical_indicators.md)
+
+### Timeseries Access
+Historical price data for backtesting:
+
+```mql5
+// Get historical market data
+MqlRates rates[];
+CopyRates(Symbol(), Period(), 0, 100, rates);
+
+// Analyze past prices
+for(int i = 0; i < 100; i++) {
+    double spreadInPoints = rates[i].spread;
+    // Analyze spread patterns...
+}
+```
+
+See: [Timeseries Access](timeseries_access.md)
+
 ## See Also
 
 - [Account Information](account_info.md) - Account data
+- [Account Information (Alternate)](account_information.md) - Account data reference
 - [Trade Functions](trading_functions.md) - Trading operations
 - [Timeseries Access](timeseries_access.md) - Price data access
+- [Timeseries Functions](timeseries_functions.md) - Comprehensive timeseries reference
 - [Technical Indicators](technical_indicators.md) - Built-in indicators
+- [Common Functions](common_functions.md) - Utility functions
 
 **Official Documentation:** [MQL5 Market Information](https://www.mql5.com/en/docs/marketinformation)
