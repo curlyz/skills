@@ -1,0 +1,42 @@
+{
+  "name": "mql5",
+  "version": "1.0.0",
+  "description": "Comprehensive MQL5 development reference and templates for MetaTrader 5 automated trading. Includes Expert Advisors (EAs), custom indicators, scripts, services, and complete trading patterns.",
+  "author": "DM Nguyen",
+  "license": "MIT",
+  "homepage": "https://github.com/curlyz/skills",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/curlyz/skills.git"
+  },
+  "keywords": [
+    "mql5",
+    "metatrader",
+    "trading",
+    "forex",
+    "expert advisor",
+    "ea",
+    "automated trading",
+    "algorithmic trading",
+    "custom indicator",
+    "technical analysis"
+  ],
+  "categories": [
+    "Development",
+    "Trading",
+    "Finance"
+  ],
+  "claude": {
+    "minVersion": "1.0.33"
+  },
+  "skills": [
+    {
+      "name": "mql5",
+      "description": "Comprehensive MQL5 development reference and templates for MetaTrader 5 automated trading. Use when developing Expert Advisors (EAs), custom indicators, scripts, services, or any MQL5 program."
+    }
+  ],
+  "capabilities": {
+    "modelInvoked": true,
+    "progressiveDisclosure": true
+  }
+}
